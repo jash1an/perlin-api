@@ -1,5 +1,24 @@
 # Graphics and input
 
+## Drawing on the HUD
+
+For HUD overlays (CPS, keystrokes, FPS, ping counters), use `ui::Canvas` with `ctx.hud`:
+
+```cpp
+ctx.hud<"cps">([this](ui::Canvas& g) {
+    g.rect(4, 4, 68, 16, Rgba::black.with_alpha(128));
+    g.text(8, 8, {.color = Rgba::white}, "CPS: {}", cps_);
+});
+```
+
+* `ctx.hud<"name">([](ui::Canvas& g) { ... }, z)` redraws every frame and only resends the layer when the drawing changes. Layers are hidden when the HUD is hidden or a menu is open; prefix the name with `screen:` to draw inside menus instead.
+* `Canvas` primitives: `rect`, `gradient`, `border`, `line`, `text` (with `TextStyle{.color, .scale, .shadow, .align}`; `§` formatting codes work), `item` (item icon), and `image` (resource-pack path). Measure strings with `ui::text_width(text, scale)`.
+* `g.width()` and `g.height()` are in GUI pixels. For manual control, use `ui::submit(layer, z, canvas)` and `ui::clear(layer)`.
+* `game::to_screen(x, y, z)` projects world coordinates to GUI pixels for ESP-style overlays.
+* See [game-api.md](game-api.md) for the full `Canvas` and `game::to_screen` reference.
+
+## Custom rendering and ImGui
+
 Enough is exposed to hook up Dear ImGui or any other immediate-mode library:
 
 * `gfx::Texture::create(w, h, rgba)` / `update` for atlases, `gfx::display()` for the framebuffer size and mouse.
