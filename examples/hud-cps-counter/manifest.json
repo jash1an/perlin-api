@@ -1,0 +1,7 @@
+{
+  "name": "HUD CPS Counter",
+  "description": "Draws a minimal left-click CPS counter on the HUD using ui::Canvas.",
+  "author": "theperlinproject",
+  "version": "1.0.0",
+  "target": ["client"]
+}
