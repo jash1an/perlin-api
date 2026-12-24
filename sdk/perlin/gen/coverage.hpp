@@ -281,6 +281,7 @@ inline constexpr std::uint32_t kClientOps[] = {
     0x9200,
     0x9201,
     0x9202,
+    0x9203,
 };
 inline constexpr std::uint32_t kClientEvents[] = {
     1,

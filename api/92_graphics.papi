@@ -25,3 +25,20 @@ struct WidgetPatch @since(10) {
 op WidgetPatchesSet = 0x9202 @since(10) @hosts(client) @category(ui) @permission(Control) (patches: list<WidgetPatch> @max(128)) @doc("Replace own document and overlay widget patches. Target scene IDs. Empty clears.");
 event BeforeHandTick = 110 @since(10) @hosts(client) @category(render) @hot EventTick @doc("Before local hand simulation reads the view model settings.");
 event AfterHandTick = 111 @since(10) @hosts(client) @category(render) @hot EventTick @doc("After hand simulation. HandState now reports the latest pose.");
+
+struct HudAnchor @since(11) {
+    element: HudElement = Hearts;
+    visible: bool = true;
+    x: f32;
+    y: f32;
+    width: f32;
+    height: f32;
+}
+struct HudLayout @since(11) {
+    guiWidth: f32;
+    guiHeight: f32;
+    safeX: f32;
+    safeY: f32;
+    anchors: list<HudAnchor>;
+}
+op HudLayoutGet = 0x9203 @since(11) @hosts(client) @category(ui) -> HudLayout @doc("Current frame vanilla HUD element rectangles and safe area in GUI coordinates.");

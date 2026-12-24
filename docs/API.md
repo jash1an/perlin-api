@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v10)
+# Perlin mod API reference (schema v11)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -395,6 +395,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9200 | TerrainMaterialsSet | `perlin_terrain_materials_set` | [TerrainMaterialsSetRequest](#terrainmaterialssetrequest) | - | client | - | First match wins. Replace own material rules; empty clears. Opacity in [0,1] applies to chunk geometry after remapping. Triggers remeshing. `@since(10)` `@category(render)` |
 | 0x9201 | ClientMovementTune | `perlin_client_movement_tune` | [MovementTuning](#movementtuning) | - | client | Control | Bedrock local prediction only. Ground gravity, jump and movement multipliers 0..4; disabled removes override. Servers can correct movement. `@since(10)` `@category(player)` |
 | 0x9202 | WidgetPatchesSet | `perlin_widget_patches_set` | [WidgetPatchesSetRequest](#widgetpatchessetrequest) | - | client | Control | Replace own document and overlay widget patches. Target scene IDs. Empty clears. `@since(10)` `@category(ui)` |
+| 0x9203 | HudLayoutGet | `perlin_hud_layout_get` | - | [HudLayout](#hudlayout) | client | - | Current frame vanilla HUD element rectangles and safe area in GUI coordinates. `@since(11)` `@category(ui)` |
 | 0x9300 | MachineRead | `perlin_machine_read` | [MachinePosition](#machineposition) | [MachineState](#machinestate) | server | World | Read a loaded barrel-based block owned by this plugin. Slots expose name, count and damage only `@since(10)` `@category(content)` |
 | 0x9301 | MachineWrite | `perlin_machine_write` | [MachineWriteRequest](#machinewriterequest) | - | server | World | Store up to 4096 bytes of text and optionally replace one slot. Use slot -1 for data only. Empty stack clears the slot `@since(10)` `@category(content)` |
 | 0x9302 | ChunkFeatureRegister | `perlin_chunk_feature_register` | [ChunkFeature](#chunkfeature) | - | server | World | Place deterministic structures or veins in newly generated chunks. Up to 64 attempts and 256 blocks per feature. Empty replace matches any block `@since(10)` `@category(world)` |
@@ -4521,6 +4522,27 @@ A render-only entity in the current client session, not a server entity. Update 
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | patches | list&lt;[WidgetPatch](#widgetpatch)&gt; |  | `@max(128)` |
+
+### HudAnchor
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| element | [HudElement](#hudelement) | Hearts |  |
+| visible | `bool` | true |  |
+| x | `f32` |  |  |
+| y | `f32` |  |  |
+| width | `f32` |  |  |
+| height | `f32` |  |  |
+
+### HudLayout
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| guiWidth | `f32` |  |  |
+| guiHeight | `f32` |  |  |
+| safeX | `f32` |  |  |
+| safeY | `f32` |  |  |
+| anchors | list&lt;[HudAnchor](#hudanchor)&gt; |  |  |
 
 ### MachinePosition
 

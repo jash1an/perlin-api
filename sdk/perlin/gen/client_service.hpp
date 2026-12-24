@@ -282,6 +282,7 @@ namespace perlin::abi::host {
         virtual Result<void> OpTerrainMaterialsSet(Ctx&, const TerrainMaterialsSetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpClientMovementTune(Ctx&, const MovementTuning&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpWidgetPatchesSet(Ctx&, const WidgetPatchesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<HudLayout> OpHudLayoutGet(Ctx&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -560,6 +561,7 @@ namespace perlin::abi::host {
             table.template Handle<Op::TerrainMaterialsSet>([this](Ctx& c, const TerrainMaterialsSetRequest& r) { return OpTerrainMaterialsSet(c, r); });
             table.template Handle<Op::ClientMovementTune>([this](Ctx& c, const MovementTuning& r) { return OpClientMovementTune(c, r); });
             table.template Handle<Op::WidgetPatchesSet>([this](Ctx& c, const WidgetPatchesSetRequest& r) { return OpWidgetPatchesSet(c, r); });
+            table.template Handle<Op::HudLayoutGet>([this](Ctx& c) { return OpHudLayoutGet(c); });
         }
     };
 }

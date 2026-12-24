@@ -1109,6 +1109,9 @@ namespace perlin::api {
     inline ::perlin::Result<void> widget_patches_set(std::vector<::perlin::abi::WidgetPatch> patches) {
         return ::perlin::call<::perlin::abi::Op::WidgetPatchesSet>(::perlin::abi::WidgetPatchesSetRequest{std::move(patches)});
     }
+    inline ::perlin::Result<::perlin::abi::HudLayout> hud_layout_get() {
+        return ::perlin::call<::perlin::abi::Op::HudLayoutGet>();
+    }
     inline ::perlin::Result<::perlin::abi::MachineState> machine_read(const ::perlin::abi::MachinePosition& request) {
         return ::perlin::call<::perlin::abi::Op::MachineRead>(request);
     }

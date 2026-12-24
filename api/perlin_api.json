@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 10,
+ "version": 11,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 10,
-    "text": "10"
+    "value": 11,
+    "text": "11"
    },
    "tags": [
     {
@@ -22294,6 +22294,113 @@
    ]
   },
   {
+   "name": "HudAnchor",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      11
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "element",
+     "type": "HudElement",
+     "default": {
+      "kind": "ident",
+      "value": "Hearts",
+      "text": "Hearts"
+     },
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "HudLayout",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      11
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "guiWidth",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "guiHeight",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "safeX",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "safeY",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "anchors",
+     "type": {
+      "generic": "list",
+      "args": [
+       "HudAnchor"
+      ]
+     },
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
    "name": "MachinePosition",
    "synthetic": false,
    "tags": [
@@ -37439,6 +37546,42 @@
      "name": "doc",
      "args": [
       "Replace own document and overlay widget patches. Target scene IDs. Empty clears."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HudLayoutGet",
+   "id": 37379,
+   "request": null,
+   "response": "HudLayout",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      11
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Current frame vanilla HUD element rectangles and safe area in GUI coordinates."
      ]
     }
    ]

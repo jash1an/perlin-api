@@ -376,6 +376,7 @@ namespace perlin::abi {
         TerrainMaterialsSet = 0x9200,
         ClientMovementTune = 0x9201,
         WidgetPatchesSet = 0x9202,
+        HudLayoutGet = 0x9203,
         MachineRead = 0x9300,
         MachineWrite = 0x9301,
         ChunkFeatureRegister = 0x9302,
@@ -4168,6 +4169,16 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "WidgetPatchesSet";
         static constexpr std::string_view kCategory = "ui";
     };
+    template <> struct OpSpec<Op::HudLayoutGet> {
+        using Request = Nothing;
+        using Response = HudLayout;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 11;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HudLayoutGet";
+        static constexpr std::string_view kCategory = "ui";
+    };
     template <> struct OpSpec<Op::MachineRead> {
         using Request = MachinePosition;
         using Response = MachineState;
@@ -5349,6 +5360,7 @@ namespace perlin::abi {
         case Op::TerrainMaterialsSet: return OpSpec<Op::TerrainMaterialsSet>::kPermission;
         case Op::ClientMovementTune: return OpSpec<Op::ClientMovementTune>::kPermission;
         case Op::WidgetPatchesSet: return OpSpec<Op::WidgetPatchesSet>::kPermission;
+        case Op::HudLayoutGet: return OpSpec<Op::HudLayoutGet>::kPermission;
         case Op::MachineRead: return OpSpec<Op::MachineRead>::kPermission;
         case Op::MachineWrite: return OpSpec<Op::MachineWrite>::kPermission;
         case Op::ChunkFeatureRegister: return OpSpec<Op::ChunkFeatureRegister>::kPermission;
@@ -5728,6 +5740,7 @@ namespace perlin::abi {
         case Op::TerrainMaterialsSet: return Hosts::Client;
         case Op::ClientMovementTune: return Hosts::Client;
         case Op::WidgetPatchesSet: return Hosts::Client;
+        case Op::HudLayoutGet: return Hosts::Client;
         case Op::MachineRead: return Hosts::Server;
         case Op::MachineWrite: return Hosts::Server;
         case Op::ChunkFeatureRegister: return Hosts::Server;
@@ -6198,6 +6211,7 @@ namespace perlin::abi {
         case Op::TerrainMaterialsSet: return "TerrainMaterialsSet";
         case Op::ClientMovementTune: return "ClientMovementTune";
         case Op::WidgetPatchesSet: return "WidgetPatchesSet";
+        case Op::HudLayoutGet: return "HudLayoutGet";
         case Op::MachineRead: return "MachineRead";
         case Op::MachineWrite: return "MachineWrite";
         case Op::ChunkFeatureRegister: return "ChunkFeatureRegister";
@@ -6759,6 +6773,7 @@ namespace perlin::abi {
         case Op::TerrainMaterialsSet: return "terrain_materials_set";
         case Op::ClientMovementTune: return "client_movement_tune";
         case Op::WidgetPatchesSet: return "widget_patches_set";
+        case Op::HudLayoutGet: return "hud_layout_get";
         case Op::MachineRead: return "machine_read";
         case Op::MachineWrite: return "machine_write";
         case Op::ChunkFeatureRegister: return "chunk_feature_register";
@@ -6858,7 +6873,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 373> kAllOps = {
+    inline constexpr std::array<Op, 374> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -7228,6 +7243,7 @@ namespace perlin::abi {
         Op::TerrainMaterialsSet,
         Op::ClientMovementTune,
         Op::WidgetPatchesSet,
+        Op::HudLayoutGet,
         Op::MachineRead,
         Op::MachineWrite,
         Op::ChunkFeatureRegister,
