@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 13
+#define PERLIN_SCHEMA_VERSION 14
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (13u)
+#define PERLIN_API_REVISION (14u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -270,6 +270,7 @@ enum {
     PERLIN_HUD_ELEMENT_FIRE = 10,
     PERLIN_HUD_ELEMENT_SUBTITLES = 11,
     PERLIN_HUD_ELEMENT_CROSSHAIR = 12,
+    PERLIN_HUD_ELEMENT_HOTBAR_SELECTION = 13,
 };
 typedef int32_t PerlinInteractKind;
 enum {
@@ -1004,6 +1005,8 @@ enum PerlinOpId {
     PERLIN_OP_ENTITY_MESH_CLEAR = 0x10B5,
     PERLIN_OP_ITEM_PHYSICS_OVERRIDE = 0x10B6,
     PERLIN_OP_HURT_COLOR_OVERRIDE = 0x10B7,
+    PERLIN_OP_HUD_ELEMENT_TRANSFORM = 0x10B8,
+    PERLIN_OP_HOTBAR_SELECTION_OVERRIDE = 0x10B9,
     PERLIN_OP_SOCKET_OPEN = 0x1100,
     PERLIN_OP_SOCKET_SEND = 0x1101,
     PERLIN_OP_SOCKET_CLOSE = 0x1102,
@@ -1550,6 +1553,8 @@ typedef struct PerlinBossbarListResponse PerlinBossbarListResponse;
 typedef struct PerlinEntityMeshClearRequest PerlinEntityMeshClearRequest;
 typedef struct PerlinItemPhysicsData PerlinItemPhysicsData;
 typedef struct PerlinHurtColorData PerlinHurtColorData;
+typedef struct PerlinHudTransform PerlinHudTransform;
+typedef struct PerlinHotbarSelectionData PerlinHotbarSelectionData;
 typedef struct PerlinApiInfoResponse PerlinApiInfoResponse;
 typedef struct PerlinItemInfoRequest PerlinItemInfoRequest;
 typedef struct PerlinItemNamesResponse PerlinItemNamesResponse;
@@ -3294,6 +3299,23 @@ struct PerlinHurtColorData {
     uint8_t skin;
     uint8_t armor;
     uint32_t armorColor;
+    int32_t ticks;
+};
+struct PerlinHudTransform {
+    PerlinHudElement element;
+    uint8_t visible;
+    float dx;
+    float dy;
+    float scale;
+    float alpha;
+};
+struct PerlinHotbarSelectionData {
+    uint8_t enabled;
+    float slotPos;
+    float dx;
+    float dy;
+    float scale;
+    float alpha;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -5381,6 +5403,10 @@ static inline void perlin_write_ItemPhysicsData(perlin_writer* w, const PerlinIt
 static inline void perlin_read_ItemPhysicsData(perlin_reader* r, PerlinItemPhysicsData* v, perlin_arena* a);
 static inline void perlin_write_HurtColorData(perlin_writer* w, const PerlinHurtColorData* v);
 static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorData* v, perlin_arena* a);
+static inline void perlin_write_HudTransform(perlin_writer* w, const PerlinHudTransform* v);
+static inline void perlin_read_HudTransform(perlin_reader* r, PerlinHudTransform* v, perlin_arena* a);
+static inline void perlin_write_HotbarSelectionData(perlin_writer* w, const PerlinHotbarSelectionData* v);
+static inline void perlin_read_HotbarSelectionData(perlin_reader* r, PerlinHotbarSelectionData* v, perlin_arena* a);
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v);
 static inline void perlin_read_ApiInfoResponse(perlin_reader* r, PerlinApiInfoResponse* v, perlin_arena* a);
 static inline void perlin_write_ItemInfoRequest(perlin_writer* w, const PerlinItemInfoRequest* v);
@@ -10053,6 +10079,50 @@ static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorDa
     v->skin = (uint8_t)perlin_r_u8(r);
     v->armor = (uint8_t)perlin_r_u8(r);
     v->armorColor = (uint32_t)perlin_r_u32(r);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_HudTransform(perlin_writer* w, const PerlinHudTransform* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->element));
+    perlin_w_u8(w, (uint8_t)(v->visible));
+    perlin_w_f32(w, (float)(v->dx));
+    perlin_w_f32(w, (float)(v->dy));
+    perlin_w_f32(w, (float)(v->scale));
+    perlin_w_f32(w, (float)(v->alpha));
+}
+static inline void perlin_read_HudTransform(perlin_reader* r, PerlinHudTransform* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->element = (PerlinHudElement)perlin_r_i32(r);
+    v->visible = (uint8_t)perlin_r_u8(r);
+    v->dx = (float)perlin_r_f32(r);
+    v->dy = (float)perlin_r_f32(r);
+    v->scale = (float)perlin_r_f32(r);
+    v->alpha = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_HotbarSelectionData(perlin_writer* w, const PerlinHotbarSelectionData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+    perlin_w_f32(w, (float)(v->slotPos));
+    perlin_w_f32(w, (float)(v->dx));
+    perlin_w_f32(w, (float)(v->dy));
+    perlin_w_f32(w, (float)(v->scale));
+    perlin_w_f32(w, (float)(v->alpha));
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_HotbarSelectionData(perlin_reader* r, PerlinHotbarSelectionData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+    v->slotPos = (float)perlin_r_f32(r);
+    v->dx = (float)perlin_r_f32(r);
+    v->dy = (float)perlin_r_f32(r);
+    v->scale = (float)perlin_r_f32(r);
+    v->alpha = (float)perlin_r_f32(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {
@@ -17807,6 +17877,32 @@ static inline int32_t perlin_hurt_color_override(const PerlinHurtColorData* in, 
     a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
     perlin_reader rb_;
     int32_t rc_ = perlin_invoke(PERLIN_OP_HURT_COLOR_OVERRIDE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_hud_element_transform(const PerlinHudTransform* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_HudTransform(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_HUD_ELEMENT_TRANSFORM, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_hotbar_selection_override(const PerlinHotbarSelectionData* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_HotbarSelectionData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_HOTBAR_SELECTION_OVERRIDE, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
 }

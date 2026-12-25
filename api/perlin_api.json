@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 13,
+ "version": 14,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 13,
-    "text": "13"
+    "value": 14,
+    "text": "14"
    },
    "tags": [
     {
@@ -918,6 +918,18 @@
      "name": "Crosshair",
      "value": 12,
      "tags": []
+    },
+    {
+     "name": "HotbarSelection",
+     "value": 13,
+     "tags": [
+      {
+       "name": "since",
+       "args": [
+        14
+       ]
+      }
+     ]
     }
    ]
   },
@@ -14216,6 +14228,234 @@
        "name": "doc",
        "args": [
         "0xAARRGGBB hurt tint for armor; 0 = same as color"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 2,
+      "text": "2"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires; refresh each frame to hold it"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HudTransform",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      14
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "element",
+     "type": "HudElement",
+     "default": {
+      "kind": "ident",
+      "value": "Hearts",
+      "text": "Hearts"
+     },
+     "tags": []
+    },
+    {
+     "name": "visible",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": []
+    },
+    {
+     "name": "dx",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Horizontal offset in GUI pixels"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "dy",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Vertical offset in GUI pixels"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Uniform scale around the element center, 0.1..4.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "alpha",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Opacity multiplier, 0.0..1.0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HotbarSelectionData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      14
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "slotPos",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Continuous selected-slot position 0..8; fractional values slide the selection frame between slots. Negative follows the real selected slot"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "dx",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Extra horizontal offset in GUI pixels"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "dy",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Extra vertical offset in GUI pixels"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Selection frame scale around its center, 0.1..4.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "alpha",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Selection frame opacity, 0.0..1.0"
        ]
       }
      ]
@@ -30429,6 +30669,78 @@
      "name": "doc",
      "args": [
       "Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HudElementTransform",
+   "id": 4280,
+   "request": "HudTransform",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      14
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HotbarSelectionOverride",
+   "id": 4281,
+   "request": "HotbarSelectionData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      14
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active."
      ]
     }
    ]

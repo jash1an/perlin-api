@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v13)
+# Perlin mod API reference (schema v14)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -181,6 +181,8 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10B5 | EntityMeshClear | `perlin_entity_mesh_clear` | [EntityMeshClearRequest](#entitymeshclearrequest) | - | client | - | `@category(render)` |
 | 0x10B6 | ItemPhysicsOverride | `perlin_item_physics_override` | [ItemPhysicsData](#itemphysicsdata) | - | client | - | Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override. `@since(12)` `@category(render)` |
 | 0x10B7 | HurtColorOverride | `perlin_hurt_color_override` | [HurtColorData](#hurtcolordata) | - | client | - | Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used. `@since(13)` `@category(render)` |
+| 0x10B8 | HudElementTransform | `perlin_hud_element_transform` | [HudTransform](#hudtransform) | - | client | - | Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads. `@since(14)` `@category(ui)` |
+| 0x10B9 | HotbarSelectionOverride | `perlin_hotbar_selection_override` | [HotbarSelectionData](#hotbarselectiondata) | - | client | - | Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active. `@since(14)` `@category(render)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
 | 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
 | 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
@@ -523,7 +525,7 @@ Capabilities a plugin manifest requests (flags over `u32`)
 
 (enum over `i32`)
 
-`Hearts`=0, `Armor`=1, `Hunger`=2, `Air`=3, `Hotbar`=4, `Experience`=5, `Debug`=6, `Chat`=7, `Effects`=8, `Locator`=9, `Fire`=10, `Subtitles`=11, `Crosshair`=12
+`Hearts`=0, `Armor`=1, `Hunger`=2, `Air`=3, `Hotbar`=4, `Experience`=5, `Debug`=6, `Chat`=7, `Effects`=8, `Locator`=9, `Fire`=10, `Subtitles`=11, `Crosshair`=12, `HotbarSelection`=13
 
 ### InteractKind
 
@@ -2967,6 +2969,29 @@ Full-screen colour adjustments applied after the world and before the hud
 | skin | `bool` | true | Tint the body/skin layers |
 | armor | `bool` | true | Tint the armor layers |
 | armorColor | `u32` | 0 | 0xAARRGGBB hurt tint for armor; 0 = same as color |
+| ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
+
+### HudTransform
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| element | [HudElement](#hudelement) | Hearts |  |
+| visible | `bool` | true |  |
+| dx | `f32` | 0 | Horizontal offset in GUI pixels |
+| dy | `f32` | 0 | Vertical offset in GUI pixels |
+| scale | `f32` | 1.0 | Uniform scale around the element center, 0.1..4.0 |
+| alpha | `f32` | 1.0 | Opacity multiplier, 0.0..1.0 |
+
+### HotbarSelectionData
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enabled | `bool` | false |  |
+| slotPos | `f32` | -1 | Continuous selected-slot position 0..8; fractional values slide the selection frame between slots. Negative follows the real selected slot |
+| dx | `f32` | 0 | Extra horizontal offset in GUI pixels |
+| dy | `f32` | 0 | Extra vertical offset in GUI pixels |
+| scale | `f32` | 1.0 | Selection frame scale around its center, 0.1..4.0 |
+| alpha | `f32` | 1.0 | Selection frame opacity, 0.0..1.0 |
 | ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
 
 ### ApiInfoResponse

@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 13;
+    inline constexpr uint32_t kSchemaVersion = 14;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 13;
+    inline constexpr uint32_t kApiRevision = 14;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -104,6 +104,7 @@ namespace perlin::abi {
         Fire = 10,
         Subtitles = 11,
         Crosshair = 12,
+        HotbarSelection = 13,
     };
 
     enum class InteractKind : int32_t {
@@ -2355,6 +2356,25 @@ namespace perlin::abi {
         bool skin = true;
         bool armor = true;
         uint32_t armorColor = 0;
+        int32_t ticks = 2;
+    };
+
+    struct HudTransform {
+        HudElement element = HudElement::Hearts;
+        bool visible = true;
+        float dx = 0.0f;
+        float dy = 0.0f;
+        float scale = 1.0f;
+        float alpha = 1.0f;
+    };
+
+    struct HotbarSelectionData {
+        bool enabled = false;
+        float slotPos = -1.0f;
+        float dx = 0.0f;
+        float dy = 0.0f;
+        float scale = 1.0f;
+        float alpha = 1.0f;
         int32_t ticks = 2;
     };
 

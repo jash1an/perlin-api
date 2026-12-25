@@ -181,6 +181,27 @@ struct HurtColorData @since(13) {
     ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
 }
 op HurtColorOverride = 0x10B7 @since(13) @hosts(client) @category(render) HurtColorData @doc("Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used.");
+
+struct HudTransform @since(14) {
+    element: HudElement = Hearts;
+    visible: bool = true;
+    dx: f32 = 0 @doc("Horizontal offset in GUI pixels");
+    dy: f32 = 0 @doc("Vertical offset in GUI pixels");
+    scale: f32 = 1.0 @doc("Uniform scale around the element center, 0.1..4.0");
+    alpha: f32 = 1.0 @doc("Opacity multiplier, 0.0..1.0");
+}
+op HudElementTransform = 0x10B8 @since(14) @hosts(client) @category(ui) HudTransform @doc("Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads.");
+
+struct HotbarSelectionData @since(14) {
+    enabled: bool = false;
+    slotPos: f32 = -1 @doc("Continuous selected-slot position 0..8; fractional values slide the selection frame between slots. Negative follows the real selected slot");
+    dx: f32 = 0 @doc("Extra horizontal offset in GUI pixels");
+    dy: f32 = 0 @doc("Extra vertical offset in GUI pixels");
+    scale: f32 = 1.0 @doc("Selection frame scale around its center, 0.1..4.0");
+    alpha: f32 = 1.0 @doc("Selection frame opacity, 0.0..1.0");
+    ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
+}
+op HotbarSelectionOverride = 0x10B9 @since(14) @hosts(client) @category(render) HotbarSelectionData @doc("Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;

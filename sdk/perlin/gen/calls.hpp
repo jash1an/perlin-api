@@ -467,6 +467,12 @@ namespace perlin::api {
     inline ::perlin::Result<void> hurt_color_override(const ::perlin::abi::HurtColorData& request) {
         return ::perlin::call<::perlin::abi::Op::HurtColorOverride>(request);
     }
+    inline ::perlin::Result<void> hud_element_transform(const ::perlin::abi::HudTransform& request) {
+        return ::perlin::call<::perlin::abi::Op::HudElementTransform>(request);
+    }
+    inline ::perlin::Result<void> hotbar_selection_override(const ::perlin::abi::HotbarSelectionData& request) {
+        return ::perlin::call<::perlin::abi::Op::HotbarSelectionOverride>(request);
+    }
     inline ::perlin::Result<void> socket_open(const ::perlin::abi::SocketOpenRequest& request) {
         return ::perlin::call<::perlin::abi::Op::SocketOpen>(request);
     }
