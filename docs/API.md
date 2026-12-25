@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v11)
+# Perlin mod API reference (schema v12)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -179,6 +179,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10B3 | BlockOutline | `perlin_block_outline` | [BlockOutlineData](#blockoutlinedata) | - | client | - | `@category(render)` |
 | 0x10B4 | EntityMesh | `perlin_entity_mesh` | [EntityMeshData](#entitymeshdata) | - | client | - | `@category(render)` |
 | 0x10B5 | EntityMeshClear | `perlin_entity_mesh_clear` | [EntityMeshClearRequest](#entitymeshclearrequest) | - | client | - | `@category(render)` |
+| 0x10B6 | ItemPhysicsOverride | `perlin_item_physics_override` | [ItemPhysicsData](#itemphysicsdata) | - | client | - | Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override. `@since(12)` `@category(render)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
 | 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
 | 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
@@ -2943,6 +2944,18 @@ Full-screen colour adjustments applied after the world and before the hud
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | id | `string` |  |  |
+
+### ItemPhysicsData
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enabled | `bool` | false |  |
+| spinSpeed | `f32` | 8.0 | Spin strength while an item is airborne, 0..15 |
+| motionInfluence | `f32` | 1.0 | How much horizontal speed adds spin, 0..3 |
+| airDrag | `f32` | 3.0 | Spin damping while airborne, 0..12 |
+| wobble | `f32` | 0.35 | Tilt wobble while moving, 0..1 |
+| yOffset | `f32` | 0.0 | Render-only vertical offset for the item model, -0.5..0.5 |
+| ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
 
 ### ApiInfoResponse
 

@@ -461,6 +461,9 @@ namespace perlin::api {
     inline ::perlin::Result<void> entity_mesh_clear(std::string id) {
         return ::perlin::call<::perlin::abi::Op::EntityMeshClear>(::perlin::abi::EntityMeshClearRequest{std::move(id)});
     }
+    inline ::perlin::Result<void> item_physics_override(const ::perlin::abi::ItemPhysicsData& request) {
+        return ::perlin::call<::perlin::abi::Op::ItemPhysicsOverride>(request);
+    }
     inline ::perlin::Result<void> socket_open(const ::perlin::abi::SocketOpenRequest& request) {
         return ::perlin::call<::perlin::abi::Op::SocketOpen>(request);
     }

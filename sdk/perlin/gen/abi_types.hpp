@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 11;
+    inline constexpr uint32_t kSchemaVersion = 12;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 11;
+    inline constexpr uint32_t kApiRevision = 12;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -2337,6 +2337,16 @@ namespace perlin::abi {
 
     struct EntityMeshClearRequest {
         std::string id;
+    };
+
+    struct ItemPhysicsData {
+        bool enabled = false;
+        float spinSpeed = 8.0f;
+        float motionInfluence = 1.0f;
+        float airDrag = 3.0f;
+        float wobble = 0.35f;
+        float yOffset = 0.0f;
+        int32_t ticks = 2;
     };
 
     struct ApiInfoResponse {

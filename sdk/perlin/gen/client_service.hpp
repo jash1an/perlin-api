@@ -159,6 +159,7 @@ namespace perlin::abi::host {
         virtual Result<void> OpBlockOutline(Ctx&, const BlockOutlineData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpEntityMesh(Ctx&, const EntityMeshData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpEntityMeshClear(Ctx&, const EntityMeshClearRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpItemPhysicsOverride(Ctx&, const ItemPhysicsData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketOpen(Ctx&, const SocketOpenRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketSend(Ctx&, const SocketSendRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketClose(Ctx&, const SocketCloseRequest&) { return std::unexpected(Status::Unavailable); }
@@ -438,6 +439,7 @@ namespace perlin::abi::host {
             table.template Handle<Op::BlockOutline>([this](Ctx& c, const BlockOutlineData& r) { return OpBlockOutline(c, r); });
             table.template Handle<Op::EntityMesh>([this](Ctx& c, const EntityMeshData& r) { return OpEntityMesh(c, r); });
             table.template Handle<Op::EntityMeshClear>([this](Ctx& c, const EntityMeshClearRequest& r) { return OpEntityMeshClear(c, r); });
+            table.template Handle<Op::ItemPhysicsOverride>([this](Ctx& c, const ItemPhysicsData& r) { return OpItemPhysicsOverride(c, r); });
             table.template Handle<Op::SocketOpen>([this](Ctx& c, const SocketOpenRequest& r) { return OpSocketOpen(c, r); });
             table.template Handle<Op::SocketSend>([this](Ctx& c, const SocketSendRequest& r) { return OpSocketSend(c, r); });
             table.template Handle<Op::SocketClose>([this](Ctx& c, const SocketCloseRequest& r) { return OpSocketClose(c, r); });

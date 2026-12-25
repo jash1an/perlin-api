@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 11,
+ "version": 12,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 11,
-    "text": "11"
+    "value": 12,
+    "text": "12"
    },
    "tags": [
     {
@@ -14001,6 +14001,132 @@
      "type": "string",
      "default": null,
      "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ItemPhysicsData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      12
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "spinSpeed",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 8.0,
+      "text": "8.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Spin strength while an item is airborne, 0..15"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "motionInfluence",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 1.0,
+      "text": "1.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "How much horizontal speed adds spin, 0..3"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "airDrag",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 3.0,
+      "text": "3.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Spin damping while airborne, 0..12"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wobble",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 0.35,
+      "text": "0.35"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Tilt wobble while moving, 0..1"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "yOffset",
+     "type": "f32",
+     "default": {
+      "kind": "float",
+      "value": 0.0,
+      "text": "0.0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Render-only vertical offset for the item model, -0.5..0.5"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 2,
+      "text": "2"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires; refresh each frame to hold it"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -30122,6 +30248,42 @@
      "name": "category",
      "args": [
       "render"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ItemPhysicsOverride",
+   "id": 4278,
+   "request": "ItemPhysicsData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      12
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override."
      ]
     }
    ]

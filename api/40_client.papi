@@ -160,6 +160,17 @@ op ViewModel = 0x10B2 @hosts(client) @category(render) ViewModelData;
 op BlockOutline = 0x10B3 @hosts(client) @category(render) BlockOutlineData;
 op EntityMesh = 0x10B4 @hosts(client) @category(render) EntityMeshData;
 op EntityMeshClear = 0x10B5 @hosts(client) @category(render) (id: string);
+
+struct ItemPhysicsData @since(12) {
+    enabled: bool = false;
+    spinSpeed: f32 = 8.0 @doc("Spin strength while an item is airborne, 0..15");
+    motionInfluence: f32 = 1.0 @doc("How much horizontal speed adds spin, 0..3");
+    airDrag: f32 = 3.0 @doc("Spin damping while airborne, 0..12");
+    wobble: f32 = 0.35 @doc("Tilt wobble while moving, 0..1");
+    yOffset: f32 = 0.0 @doc("Render-only vertical offset for the item model, -0.5..0.5");
+    ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
+}
+op ItemPhysicsOverride = 0x10B6 @since(12) @hosts(client) @category(render) ItemPhysicsData @doc("Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;
