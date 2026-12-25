@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 10;
+    inline constexpr uint32_t kSchemaVersion = 11;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 10;
+    inline constexpr uint32_t kApiRevision = 11;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -3552,6 +3552,23 @@ namespace perlin::abi {
 
     struct WidgetPatchesSetRequest {
         std::vector<WidgetPatch> patches;
+    };
+
+    struct HudAnchor {
+        HudElement element = HudElement::Hearts;
+        bool visible = true;
+        float x{};
+        float y{};
+        float width{};
+        float height{};
+    };
+
+    struct HudLayout {
+        float guiWidth{};
+        float guiHeight{};
+        float safeX{};
+        float safeY{};
+        std::vector<HudAnchor> anchors;
     };
 
     struct MachinePosition {

@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 10
+#define PERLIN_ABI_VERSION 11
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -373,6 +373,7 @@
     X(TerrainMaterialsSet, 0x9200, TerrainMaterialsSetRequest, Nothing, None, Client) \
     X(ClientMovementTune, 0x9201, MovementTuning, Nothing, Control, Client) \
     X(WidgetPatchesSet, 0x9202, WidgetPatchesSetRequest, Nothing, Control, Client) \
+    X(HudLayoutGet, 0x9203, Nothing, HudLayout, None, Client) \
     X(MachineRead, 0x9300, MachinePosition, MachineState, World, Server) \
     X(MachineWrite, 0x9301, MachineWriteRequest, Nothing, World, Server) \
     X(ChunkFeatureRegister, 0x9302, ChunkFeature, Nothing, World, Server) \

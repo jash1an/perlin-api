@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 10
+#define PERLIN_SCHEMA_VERSION 11
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (10u)
+#define PERLIN_API_REVISION (11u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -1218,6 +1218,7 @@ enum PerlinOpId {
     PERLIN_OP_TERRAIN_MATERIALS_SET = 0x9200,
     PERLIN_OP_CLIENT_MOVEMENT_TUNE = 0x9201,
     PERLIN_OP_WIDGET_PATCHES_SET = 0x9202,
+    PERLIN_OP_HUD_LAYOUT_GET = 0x9203,
     PERLIN_OP_MACHINE_READ = 0x9300,
     PERLIN_OP_MACHINE_WRITE = 0x9301,
     PERLIN_OP_CHUNK_FEATURE_REGISTER = 0x9302,
@@ -1715,6 +1716,8 @@ typedef struct PerlinTerrainMaterialsSetRequest PerlinTerrainMaterialsSetRequest
 typedef struct PerlinMovementTuning PerlinMovementTuning;
 typedef struct PerlinWidgetPatch PerlinWidgetPatch;
 typedef struct PerlinWidgetPatchesSetRequest PerlinWidgetPatchesSetRequest;
+typedef struct PerlinHudAnchor PerlinHudAnchor;
+typedef struct PerlinHudLayout PerlinHudLayout;
 typedef struct PerlinMachinePosition PerlinMachinePosition;
 typedef struct PerlinMachineState PerlinMachineState;
 typedef struct PerlinMachineWriteRequest PerlinMachineWriteRequest;
@@ -1877,6 +1880,7 @@ typedef struct PerlinList_HostBatchResult { PerlinHostBatchResult* data; uint32_
 typedef struct PerlinList_Status { PerlinStatus* data; uint32_t len; } PerlinList_Status;
 typedef struct PerlinList_TerrainMaterial { PerlinTerrainMaterial* data; uint32_t len; } PerlinList_TerrainMaterial;
 typedef struct PerlinList_WidgetPatch { PerlinWidgetPatch* data; uint32_t len; } PerlinList_WidgetPatch;
+typedef struct PerlinList_HudAnchor { PerlinHudAnchor* data; uint32_t len; } PerlinList_HudAnchor;
 typedef struct PerlinList_FeatureBlock { PerlinFeatureBlock* data; uint32_t len; } PerlinList_FeatureBlock;
 typedef struct PerlinList_DimensionLayer { PerlinDimensionLayer* data; uint32_t len; } PerlinList_DimensionLayer;
 typedef struct PerlinList_PluginServiceEntry { PerlinPluginServiceEntry* data; uint32_t len; } PerlinList_PluginServiceEntry;
@@ -4316,6 +4320,21 @@ struct PerlinWidgetPatch {
 struct PerlinWidgetPatchesSetRequest {
     PerlinList_WidgetPatch patches;
 };
+struct PerlinHudAnchor {
+    PerlinHudElement element;
+    uint8_t visible;
+    float x;
+    float y;
+    float width;
+    float height;
+};
+struct PerlinHudLayout {
+    float guiWidth;
+    float guiHeight;
+    float safeX;
+    float safeY;
+    PerlinList_HudAnchor anchors;
+};
 struct PerlinMachinePosition {
     PerlinDimension dimension;
     int32_t x;
@@ -5677,6 +5696,10 @@ static inline void perlin_write_WidgetPatch(perlin_writer* w, const PerlinWidget
 static inline void perlin_read_WidgetPatch(perlin_reader* r, PerlinWidgetPatch* v, perlin_arena* a);
 static inline void perlin_write_WidgetPatchesSetRequest(perlin_writer* w, const PerlinWidgetPatchesSetRequest* v);
 static inline void perlin_read_WidgetPatchesSetRequest(perlin_reader* r, PerlinWidgetPatchesSetRequest* v, perlin_arena* a);
+static inline void perlin_write_HudAnchor(perlin_writer* w, const PerlinHudAnchor* v);
+static inline void perlin_read_HudAnchor(perlin_reader* r, PerlinHudAnchor* v, perlin_arena* a);
+static inline void perlin_write_HudLayout(perlin_writer* w, const PerlinHudLayout* v);
+static inline void perlin_read_HudLayout(perlin_reader* r, PerlinHudLayout* v, perlin_arena* a);
 static inline void perlin_write_MachinePosition(perlin_writer* w, const PerlinMachinePosition* v);
 static inline void perlin_read_MachinePosition(perlin_reader* r, PerlinMachinePosition* v, perlin_arena* a);
 static inline void perlin_write_MachineState(perlin_writer* w, const PerlinMachineState* v);
@@ -5999,6 +6022,8 @@ static inline void perlin_write_List_TerrainMaterial(perlin_writer* w, const Per
 static inline void perlin_read_List_TerrainMaterial(perlin_reader* r, PerlinList_TerrainMaterial* v, perlin_arena* a);
 static inline void perlin_write_List_WidgetPatch(perlin_writer* w, const PerlinList_WidgetPatch* v);
 static inline void perlin_read_List_WidgetPatch(perlin_reader* r, PerlinList_WidgetPatch* v, perlin_arena* a);
+static inline void perlin_write_List_HudAnchor(perlin_writer* w, const PerlinList_HudAnchor* v);
+static inline void perlin_read_List_HudAnchor(perlin_reader* r, PerlinList_HudAnchor* v, perlin_arena* a);
 static inline void perlin_write_List_FeatureBlock(perlin_writer* w, const PerlinList_FeatureBlock* v);
 static inline void perlin_read_List_FeatureBlock(perlin_reader* r, PerlinList_FeatureBlock* v, perlin_arena* a);
 static inline void perlin_write_List_DimensionLayer(perlin_writer* w, const PerlinList_DimensionLayer* v);
@@ -12901,6 +12926,46 @@ static inline void perlin_read_WidgetPatchesSetRequest(perlin_reader* r, PerlinW
     PERLIN_ABI_MEMSET(v, 0, sizeof *v);
     perlin_read_List_WidgetPatch(r, &v->patches, a);
 }
+static inline void perlin_write_HudAnchor(perlin_writer* w, const PerlinHudAnchor* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->element));
+    perlin_w_u8(w, (uint8_t)(v->visible));
+    perlin_w_f32(w, (float)(v->x));
+    perlin_w_f32(w, (float)(v->y));
+    perlin_w_f32(w, (float)(v->width));
+    perlin_w_f32(w, (float)(v->height));
+}
+static inline void perlin_read_HudAnchor(perlin_reader* r, PerlinHudAnchor* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->element = (PerlinHudElement)perlin_r_i32(r);
+    v->visible = (uint8_t)perlin_r_u8(r);
+    v->x = (float)perlin_r_f32(r);
+    v->y = (float)perlin_r_f32(r);
+    v->width = (float)perlin_r_f32(r);
+    v->height = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_HudLayout(perlin_writer* w, const PerlinHudLayout* v) {
+    (void)w;
+    (void)v;
+    perlin_w_f32(w, (float)(v->guiWidth));
+    perlin_w_f32(w, (float)(v->guiHeight));
+    perlin_w_f32(w, (float)(v->safeX));
+    perlin_w_f32(w, (float)(v->safeY));
+    perlin_write_List_HudAnchor(w, &v->anchors);
+}
+static inline void perlin_read_HudLayout(perlin_reader* r, PerlinHudLayout* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->guiWidth = (float)perlin_r_f32(r);
+    v->guiHeight = (float)perlin_r_f32(r);
+    v->safeX = (float)perlin_r_f32(r);
+    v->safeY = (float)perlin_r_f32(r);
+    perlin_read_List_HudAnchor(r, &v->anchors, a);
+}
 static inline void perlin_write_MachinePosition(perlin_writer* w, const PerlinMachinePosition* v) {
     (void)w;
     (void)v;
@@ -15484,6 +15549,23 @@ static inline void perlin_read_List_WidgetPatch(perlin_reader* r, PerlinList_Wid
     if (!v->data) { r->failed = 1; v->len = 0; return; }
     for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
         perlin_read_WidgetPatch(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_HudAnchor(perlin_writer* w, const PerlinList_HudAnchor* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_HudAnchor(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_HudAnchor(perlin_reader* r, PerlinList_HudAnchor* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinHudAnchor*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_HudAnchor(r, &v->data[k_], a);
     }
 }
 static inline void perlin_write_List_FeatureBlock(perlin_writer* w, const PerlinList_FeatureBlock* v) {
@@ -20286,6 +20368,14 @@ static inline int32_t perlin_widget_patches_set(const PerlinWidgetPatchesSetRequ
     int32_t rc_ = perlin_invoke(PERLIN_OP_WIDGET_PATCHES_SET, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
+}
+static inline int32_t perlin_hud_layout_get(PerlinHudLayout* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_HUD_LAYOUT_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_HudLayout(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
 }
 static inline int32_t perlin_machine_read(const PerlinMachinePosition* in, PerlinMachineState* out, perlin_arena* a) {
     size_t mark_ = a->used;
