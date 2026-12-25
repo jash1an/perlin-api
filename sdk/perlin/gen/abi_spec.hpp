@@ -161,6 +161,7 @@ namespace perlin::abi {
         EntityMesh = 0x10B4,
         EntityMeshClear = 0x10B5,
         ItemPhysicsOverride = 0x10B6,
+        HurtColorOverride = 0x10B7,
         SocketOpen = 0x1100,
         SocketSend = 0x1101,
         SocketClose = 0x1102,
@@ -2018,6 +2019,16 @@ namespace perlin::abi {
         static constexpr uint32_t kSince = 12;
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "ItemPhysicsOverride";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::HurtColorOverride> {
+        using Request = HurtColorData;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 13;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "HurtColorOverride";
         static constexpr std::string_view kCategory = "render";
     };
     template <> struct OpSpec<Op::SocketOpen> {
@@ -5156,6 +5167,7 @@ namespace perlin::abi {
         case Op::EntityMesh: return OpSpec<Op::EntityMesh>::kPermission;
         case Op::EntityMeshClear: return OpSpec<Op::EntityMeshClear>::kPermission;
         case Op::ItemPhysicsOverride: return OpSpec<Op::ItemPhysicsOverride>::kPermission;
+        case Op::HurtColorOverride: return OpSpec<Op::HurtColorOverride>::kPermission;
         case Op::SocketOpen: return OpSpec<Op::SocketOpen>::kPermission;
         case Op::SocketSend: return OpSpec<Op::SocketSend>::kPermission;
         case Op::SocketClose: return OpSpec<Op::SocketClose>::kPermission;
@@ -5537,6 +5549,7 @@ namespace perlin::abi {
         case Op::EntityMesh: return Hosts::Client;
         case Op::EntityMeshClear: return Hosts::Client;
         case Op::ItemPhysicsOverride: return Hosts::Client;
+        case Op::HurtColorOverride: return Hosts::Client;
         case Op::SocketOpen: return Hosts::Both;
         case Op::SocketSend: return Hosts::Both;
         case Op::SocketClose: return Hosts::Both;
@@ -6009,6 +6022,7 @@ namespace perlin::abi {
         case Op::EntityMesh: return "EntityMesh";
         case Op::EntityMeshClear: return "EntityMeshClear";
         case Op::ItemPhysicsOverride: return "ItemPhysicsOverride";
+        case Op::HurtColorOverride: return "HurtColorOverride";
         case Op::SocketOpen: return "SocketOpen";
         case Op::SocketSend: return "SocketSend";
         case Op::SocketClose: return "SocketClose";
@@ -6572,6 +6586,7 @@ namespace perlin::abi {
         case Op::EntityMesh: return "entity_mesh";
         case Op::EntityMeshClear: return "entity_mesh_clear";
         case Op::ItemPhysicsOverride: return "item_physics_override";
+        case Op::HurtColorOverride: return "hurt_color_override";
         case Op::SocketOpen: return "socket_open";
         case Op::SocketSend: return "socket_send";
         case Op::SocketClose: return "socket_close";
@@ -6888,7 +6903,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 375> kAllOps = {
+    inline constexpr std::array<Op, 376> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -7043,6 +7058,7 @@ namespace perlin::abi {
         Op::EntityMesh,
         Op::EntityMeshClear,
         Op::ItemPhysicsOverride,
+        Op::HurtColorOverride,
         Op::SocketOpen,
         Op::SocketSend,
         Op::SocketClose,

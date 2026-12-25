@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 12,
+ "version": 13,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 12,
-    "text": "12"
+    "value": 13,
+    "text": "13"
    },
    "tags": [
     {
@@ -14107,6 +14107,64 @@
        "name": "doc",
        "args": [
         "Render-only vertical offset for the item model, -0.5..0.5"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 2,
+      "text": "2"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires; refresh each frame to hold it"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HurtColorData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      13
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 16711680,
+      "text": "0xFF0000"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0xAARRGGBB hurt flash tint"
        ]
       }
      ]
@@ -30284,6 +30342,42 @@
      "name": "doc",
      "args": [
       "Render-only dropped-item physics: lie flat on the ground, spin and wobble with motion, settle when still. Replaces the vanilla bob/spin for the lifetime of the override."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HurtColorOverride",
+   "id": 4279,
+   "request": "HurtColorData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      13
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Global hurt/damage flash colour override for entities. When disabled, the vanilla hurt colour is used."
      ]
     }
    ]

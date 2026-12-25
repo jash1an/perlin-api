@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 12
+#define PERLIN_SCHEMA_VERSION 13
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (12u)
+#define PERLIN_API_REVISION (13u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -1003,6 +1003,7 @@ enum PerlinOpId {
     PERLIN_OP_ENTITY_MESH = 0x10B4,
     PERLIN_OP_ENTITY_MESH_CLEAR = 0x10B5,
     PERLIN_OP_ITEM_PHYSICS_OVERRIDE = 0x10B6,
+    PERLIN_OP_HURT_COLOR_OVERRIDE = 0x10B7,
     PERLIN_OP_SOCKET_OPEN = 0x1100,
     PERLIN_OP_SOCKET_SEND = 0x1101,
     PERLIN_OP_SOCKET_CLOSE = 0x1102,
@@ -1548,6 +1549,7 @@ typedef struct PerlinShaderPackSetRequest PerlinShaderPackSetRequest;
 typedef struct PerlinBossbarListResponse PerlinBossbarListResponse;
 typedef struct PerlinEntityMeshClearRequest PerlinEntityMeshClearRequest;
 typedef struct PerlinItemPhysicsData PerlinItemPhysicsData;
+typedef struct PerlinHurtColorData PerlinHurtColorData;
 typedef struct PerlinApiInfoResponse PerlinApiInfoResponse;
 typedef struct PerlinItemInfoRequest PerlinItemInfoRequest;
 typedef struct PerlinItemNamesResponse PerlinItemNamesResponse;
@@ -3284,6 +3286,11 @@ struct PerlinItemPhysicsData {
     float airDrag;
     float wobble;
     float yOffset;
+    int32_t ticks;
+};
+struct PerlinHurtColorData {
+    uint8_t enabled;
+    uint32_t color;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -5369,6 +5376,8 @@ static inline void perlin_write_EntityMeshClearRequest(perlin_writer* w, const P
 static inline void perlin_read_EntityMeshClearRequest(perlin_reader* r, PerlinEntityMeshClearRequest* v, perlin_arena* a);
 static inline void perlin_write_ItemPhysicsData(perlin_writer* w, const PerlinItemPhysicsData* v);
 static inline void perlin_read_ItemPhysicsData(perlin_reader* r, PerlinItemPhysicsData* v, perlin_arena* a);
+static inline void perlin_write_HurtColorData(perlin_writer* w, const PerlinHurtColorData* v);
+static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorData* v, perlin_arena* a);
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v);
 static inline void perlin_read_ApiInfoResponse(perlin_reader* r, PerlinApiInfoResponse* v, perlin_arena* a);
 static inline void perlin_write_ItemInfoRequest(perlin_writer* w, const PerlinItemInfoRequest* v);
@@ -10020,6 +10029,21 @@ static inline void perlin_read_ItemPhysicsData(perlin_reader* r, PerlinItemPhysi
     v->airDrag = (float)perlin_r_f32(r);
     v->wobble = (float)perlin_r_f32(r);
     v->yOffset = (float)perlin_r_f32(r);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_HurtColorData(perlin_writer* w, const PerlinHurtColorData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+    perlin_w_u32(w, (uint32_t)(v->color));
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+    v->color = (uint32_t)perlin_r_u32(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {
@@ -17761,6 +17785,19 @@ static inline int32_t perlin_item_physics_override(const PerlinItemPhysicsData* 
     a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
     perlin_reader rb_;
     int32_t rc_ = perlin_invoke(PERLIN_OP_ITEM_PHYSICS_OVERRIDE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_hurt_color_override(const PerlinHurtColorData* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_HurtColorData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_HURT_COLOR_OVERRIDE, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
 }

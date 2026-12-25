@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 12
+#define PERLIN_ABI_VERSION 13
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -158,6 +158,7 @@
     X(EntityMesh, 0x10B4, EntityMeshData, Nothing, None, Client) \
     X(EntityMeshClear, 0x10B5, EntityMeshClearRequest, Nothing, None, Client) \
     X(ItemPhysicsOverride, 0x10B6, ItemPhysicsData, Nothing, None, Client) \
+    X(HurtColorOverride, 0x10B7, HurtColorData, Nothing, None, Client) \
     X(SocketOpen, 0x1100, SocketOpenRequest, Nothing, Sockets, Both) \
     X(SocketSend, 0x1101, SocketSendRequest, Nothing, Sockets, Both) \
     X(SocketClose, 0x1102, SocketCloseRequest, Nothing, Sockets, Both) \
