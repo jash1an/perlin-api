@@ -174,10 +174,13 @@ op ItemPhysicsOverride = 0x10B6 @since(12) @hosts(client) @category(render) Item
 
 struct HurtColorData @since(13) {
     enabled: bool = false;
-    color: u32 = 0xFF0000 @doc("0xAARRGGBB hurt flash tint");
+    color: u32 = 0x4DFF0000 @doc("0xAARRGGBB hurt tint for the body/skin; alpha 0 is invisible");
+    skin: bool = true @doc("Tint the body/skin layers");
+    armor: bool = true @doc("Tint the armor layers");
+    armorColor: u32 = 0 @doc("0xAARRGGBB hurt tint for armor; 0 = same as color");
     ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
 }
-op HurtColorOverride = 0x10B7 @since(13) @hosts(client) @category(render) HurtColorData @doc("Global hurt/damage flash colour override for entities. When disabled, the vanilla hurt colour is used.");
+op HurtColorOverride = 0x10B7 @since(13) @hosts(client) @category(render) HurtColorData @doc("Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;

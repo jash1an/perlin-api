@@ -14157,14 +14157,65 @@
      "type": "u32",
      "default": {
       "kind": "int",
-      "value": 16711680,
-      "text": "0xFF0000"
+      "value": 1308557312,
+      "text": "0x4DFF0000"
      },
      "tags": [
       {
        "name": "doc",
        "args": [
-        "0xAARRGGBB hurt flash tint"
+        "0xAARRGGBB hurt tint for the body/skin; alpha 0 is invisible"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "skin",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Tint the body/skin layers"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armor",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": true,
+      "text": "true"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Tint the armor layers"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorColor",
+     "type": "u32",
+     "default": {
+      "kind": "int",
+      "value": 0,
+      "text": "0"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "0xAARRGGBB hurt tint for armor; 0 = same as color"
        ]
       }
      ]
@@ -30377,7 +30428,7 @@
     {
      "name": "doc",
      "args": [
-      "Global hurt/damage flash colour override for entities. When disabled, the vanilla hurt colour is used."
+      "Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used."
      ]
     }
    ]

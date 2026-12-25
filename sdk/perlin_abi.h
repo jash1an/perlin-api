@@ -3291,6 +3291,9 @@ struct PerlinItemPhysicsData {
 struct PerlinHurtColorData {
     uint8_t enabled;
     uint32_t color;
+    uint8_t skin;
+    uint8_t armor;
+    uint32_t armorColor;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -10036,6 +10039,9 @@ static inline void perlin_write_HurtColorData(perlin_writer* w, const PerlinHurt
     (void)v;
     perlin_w_u8(w, (uint8_t)(v->enabled));
     perlin_w_u32(w, (uint32_t)(v->color));
+    perlin_w_u8(w, (uint8_t)(v->skin));
+    perlin_w_u8(w, (uint8_t)(v->armor));
+    perlin_w_u32(w, (uint32_t)(v->armorColor));
     perlin_w_i32(w, (int32_t)(v->ticks));
 }
 static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorData* v, perlin_arena* a) {
@@ -10044,6 +10050,9 @@ static inline void perlin_read_HurtColorData(perlin_reader* r, PerlinHurtColorDa
     PERLIN_ABI_MEMSET(v, 0, sizeof *v);
     v->enabled = (uint8_t)perlin_r_u8(r);
     v->color = (uint32_t)perlin_r_u32(r);
+    v->skin = (uint8_t)perlin_r_u8(r);
+    v->armor = (uint8_t)perlin_r_u8(r);
+    v->armorColor = (uint32_t)perlin_r_u32(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {

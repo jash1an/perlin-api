@@ -2351,7 +2351,10 @@ namespace perlin::abi {
 
     struct HurtColorData {
         bool enabled = false;
-        uint32_t color = 0xFF0000;
+        uint32_t color = 0x4DFF0000;
+        bool skin = true;
+        bool armor = true;
+        uint32_t armorColor = 0;
         int32_t ticks = 2;
     };
 
