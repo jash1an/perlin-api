@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 14
+#define PERLIN_SCHEMA_VERSION 15
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (14u)
+#define PERLIN_API_REVISION (15u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -1007,6 +1007,7 @@ enum PerlinOpId {
     PERLIN_OP_HURT_COLOR_OVERRIDE = 0x10B7,
     PERLIN_OP_HUD_ELEMENT_TRANSFORM = 0x10B8,
     PERLIN_OP_HOTBAR_SELECTION_OVERRIDE = 0x10B9,
+    PERLIN_OP_DISCORD_PRESENCE_SET = 0x10BA,
     PERLIN_OP_SOCKET_OPEN = 0x1100,
     PERLIN_OP_SOCKET_SEND = 0x1101,
     PERLIN_OP_SOCKET_CLOSE = 0x1102,
@@ -1555,6 +1556,7 @@ typedef struct PerlinItemPhysicsData PerlinItemPhysicsData;
 typedef struct PerlinHurtColorData PerlinHurtColorData;
 typedef struct PerlinHudTransform PerlinHudTransform;
 typedef struct PerlinHotbarSelectionData PerlinHotbarSelectionData;
+typedef struct PerlinDiscordPresenceData PerlinDiscordPresenceData;
 typedef struct PerlinApiInfoResponse PerlinApiInfoResponse;
 typedef struct PerlinItemInfoRequest PerlinItemInfoRequest;
 typedef struct PerlinItemNamesResponse PerlinItemNamesResponse;
@@ -3316,6 +3318,17 @@ struct PerlinHotbarSelectionData {
     float dy;
     float scale;
     float alpha;
+    int32_t ticks;
+};
+struct PerlinDiscordPresenceData {
+    uint8_t enabled;
+    perlin_str appId;
+    perlin_str details;
+    perlin_str state;
+    perlin_str largeImage;
+    perlin_str largeText;
+    perlin_str smallImage;
+    perlin_str smallText;
     int32_t ticks;
 };
 struct PerlinApiInfoResponse {
@@ -5407,6 +5420,8 @@ static inline void perlin_write_HudTransform(perlin_writer* w, const PerlinHudTr
 static inline void perlin_read_HudTransform(perlin_reader* r, PerlinHudTransform* v, perlin_arena* a);
 static inline void perlin_write_HotbarSelectionData(perlin_writer* w, const PerlinHotbarSelectionData* v);
 static inline void perlin_read_HotbarSelectionData(perlin_reader* r, PerlinHotbarSelectionData* v, perlin_arena* a);
+static inline void perlin_write_DiscordPresenceData(perlin_writer* w, const PerlinDiscordPresenceData* v);
+static inline void perlin_read_DiscordPresenceData(perlin_reader* r, PerlinDiscordPresenceData* v, perlin_arena* a);
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v);
 static inline void perlin_read_ApiInfoResponse(perlin_reader* r, PerlinApiInfoResponse* v, perlin_arena* a);
 static inline void perlin_write_ItemInfoRequest(perlin_writer* w, const PerlinItemInfoRequest* v);
@@ -10123,6 +10138,33 @@ static inline void perlin_read_HotbarSelectionData(perlin_reader* r, PerlinHotba
     v->dy = (float)perlin_r_f32(r);
     v->scale = (float)perlin_r_f32(r);
     v->alpha = (float)perlin_r_f32(r);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_DiscordPresenceData(perlin_writer* w, const PerlinDiscordPresenceData* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->enabled));
+    perlin_w_str(w, v->appId);
+    perlin_w_str(w, v->details);
+    perlin_w_str(w, v->state);
+    perlin_w_str(w, v->largeImage);
+    perlin_w_str(w, v->largeText);
+    perlin_w_str(w, v->smallImage);
+    perlin_w_str(w, v->smallText);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_DiscordPresenceData(perlin_reader* r, PerlinDiscordPresenceData* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->enabled = (uint8_t)perlin_r_u8(r);
+    v->appId = perlin_r_str(r);
+    v->details = perlin_r_str(r);
+    v->state = perlin_r_str(r);
+    v->largeImage = perlin_r_str(r);
+    v->largeText = perlin_r_str(r);
+    v->smallImage = perlin_r_str(r);
+    v->smallText = perlin_r_str(r);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
 static inline void perlin_write_ApiInfoResponse(perlin_writer* w, const PerlinApiInfoResponse* v) {
@@ -17903,6 +17945,19 @@ static inline int32_t perlin_hotbar_selection_override(const PerlinHotbarSelecti
     a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
     perlin_reader rb_;
     int32_t rc_ = perlin_invoke(PERLIN_OP_HOTBAR_SELECTION_OVERRIDE, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_discord_presence_set(const PerlinDiscordPresenceData* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_DiscordPresenceData(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_DISCORD_PRESENCE_SET, &wb_, &rb_, a);
     if (rc_ < 0) return rc_;
     return 0;
 }

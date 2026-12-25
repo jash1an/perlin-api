@@ -163,6 +163,7 @@ namespace perlin::abi::host {
         virtual Result<void> OpHurtColorOverride(Ctx&, const HurtColorData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpHudElementTransform(Ctx&, const HudTransform&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpHotbarSelectionOverride(Ctx&, const HotbarSelectionData&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpDiscordPresenceSet(Ctx&, const DiscordPresenceData&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketOpen(Ctx&, const SocketOpenRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketSend(Ctx&, const SocketSendRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpSocketClose(Ctx&, const SocketCloseRequest&) { return std::unexpected(Status::Unavailable); }
@@ -446,6 +447,7 @@ namespace perlin::abi::host {
             table.template Handle<Op::HurtColorOverride>([this](Ctx& c, const HurtColorData& r) { return OpHurtColorOverride(c, r); });
             table.template Handle<Op::HudElementTransform>([this](Ctx& c, const HudTransform& r) { return OpHudElementTransform(c, r); });
             table.template Handle<Op::HotbarSelectionOverride>([this](Ctx& c, const HotbarSelectionData& r) { return OpHotbarSelectionOverride(c, r); });
+            table.template Handle<Op::DiscordPresenceSet>([this](Ctx& c, const DiscordPresenceData& r) { return OpDiscordPresenceSet(c, r); });
             table.template Handle<Op::SocketOpen>([this](Ctx& c, const SocketOpenRequest& r) { return OpSocketOpen(c, r); });
             table.template Handle<Op::SocketSend>([this](Ctx& c, const SocketSendRequest& r) { return OpSocketSend(c, r); });
             table.template Handle<Op::SocketClose>([this](Ctx& c, const SocketCloseRequest& r) { return OpSocketClose(c, r); });

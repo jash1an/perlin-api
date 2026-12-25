@@ -473,6 +473,9 @@ namespace perlin::api {
     inline ::perlin::Result<void> hotbar_selection_override(const ::perlin::abi::HotbarSelectionData& request) {
         return ::perlin::call<::perlin::abi::Op::HotbarSelectionOverride>(request);
     }
+    inline ::perlin::Result<void> discord_presence_set(const ::perlin::abi::DiscordPresenceData& request) {
+        return ::perlin::call<::perlin::abi::Op::DiscordPresenceSet>(request);
+    }
     inline ::perlin::Result<void> socket_open(const ::perlin::abi::SocketOpenRequest& request) {
         return ::perlin::call<::perlin::abi::Op::SocketOpen>(request);
     }

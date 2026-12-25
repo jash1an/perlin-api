@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v14)
+# Perlin mod API reference (schema v15)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -183,6 +183,7 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x10B7 | HurtColorOverride | `perlin_hurt_color_override` | [HurtColorData](#hurtcolordata) | - | client | - | Global hurt/damage flash colour override for entities, with separate body/skin and armor layer selection and optional armor tint. When disabled, the vanilla hurt colour is used. `@since(13)` `@category(render)` |
 | 0x10B8 | HudElementTransform | `perlin_hud_element_transform` | [HudTransform](#hudtransform) | - | client | - | Per-element HUD transform: visibility, offset, scale and alpha for vanilla HUD elements and HotbarSelection. Cleared when the plugin unloads. `@since(14)` `@category(ui)` |
 | 0x10B9 | HotbarSelectionOverride | `perlin_hotbar_selection_override` | [HotbarSelectionData](#hotbarselectiondata) | - | client | - | Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active. `@since(14)` `@category(render)` |
+| 0x10BA | DiscordPresenceSet | `perlin_discord_presence_set` | [DiscordPresenceData](#discordpresencedata) | - | client | - | Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired. `@since(15)` `@category(ui)` |
 | 0x1100 | SocketOpen | `perlin_socket_open` | [SocketOpenRequest](#socketopenrequest) | - | client, server | Sockets | the result arrives as the SocketOpen or SocketClose event with the same id `@category(network)` |
 | 0x1101 | SocketSend | `perlin_socket_send` | [SocketSendRequest](#socketsendrequest) | - | client, server | Sockets | `@category(network)` `@hot` |
 | 0x1102 | SocketClose | `perlin_socket_close` | [SocketCloseRequest](#socketcloserequest) | - | client, server | Sockets | `@category(network)` |
@@ -2992,6 +2993,20 @@ Full-screen colour adjustments applied after the world and before the hud
 | dy | `f32` | 0 | Extra vertical offset in GUI pixels |
 | scale | `f32` | 1.0 | Selection frame scale around its center, 0.1..4.0 |
 | alpha | `f32` | 1.0 | Selection frame opacity, 0.0..1.0 |
+| ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
+
+### DiscordPresenceData
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| enabled | `bool` | false |  |
+| appId | `string` |  | Discord application ID for custom Rich Presence |
+| details | `string` |  | Top line of the Discord activity |
+| state | `string` |  | Second line of the Discord activity |
+| largeImage | `string` |  | Large image asset key |
+| largeText | `string` |  | Tooltip text for the large image |
+| smallImage | `string` |  | Small corner image asset key |
+| smallText | `string` |  | Tooltip text for the small image |
 | ticks | `i32` | 2 | Ticks before the override expires; refresh each frame to hold it |
 
 ### ApiInfoResponse

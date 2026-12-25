@@ -202,6 +202,19 @@ struct HotbarSelectionData @since(14) {
     ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
 }
 op HotbarSelectionOverride = 0x10B9 @since(14) @hosts(client) @category(render) HotbarSelectionData @doc("Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active.");
+
+struct DiscordPresenceData @since(15) {
+    enabled: bool = false;
+    appId: string @doc("Discord application ID for custom Rich Presence");
+    details: string @doc("Top line of the Discord activity");
+    state: string @doc("Second line of the Discord activity");
+    largeImage: string @doc("Large image asset key");
+    largeText: string @doc("Tooltip text for the large image");
+    smallImage: string @doc("Small corner image asset key");
+    smallText: string @doc("Tooltip text for the small image");
+    ticks: i32 = 2 @doc("Ticks before the override expires; refresh each frame to hold it");
+}
+op DiscordPresenceSet = 0x10BA @since(15) @hosts(client) @category(ui) DiscordPresenceData @doc("Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired.");
 op ApiInfo = 0x0004 @hosts(client, server) @category(core) -> (major: u32, revision: u32, oldest: u32, plugin: u32 @doc("the revision this plugin was built for"));
 
 op Capabilities = 0x0005 @hosts(client, server) @category(core) -> CapabilityList;

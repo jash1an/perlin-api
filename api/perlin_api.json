@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 14,
+ "version": 15,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 14,
-    "text": "14"
+    "value": 15,
+    "text": "15"
    },
    "tags": [
     {
@@ -14456,6 +14456,138 @@
        "name": "doc",
        "args": [
         "Selection frame opacity, 0.0..1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": 2,
+      "text": "2"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Ticks before the override expires; refresh each frame to hold it"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DiscordPresenceData",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      15
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "enabled",
+     "type": "bool",
+     "default": {
+      "kind": "bool",
+      "value": false,
+      "text": "false"
+     },
+     "tags": []
+    },
+    {
+     "name": "appId",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Discord application ID for custom Rich Presence"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "details",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Top line of the Discord activity"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "state",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Second line of the Discord activity"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "largeImage",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Large image asset key"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "largeText",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Tooltip text for the large image"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "smallImage",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Small corner image asset key"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "smallText",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "Tooltip text for the small image"
        ]
       }
      ]
@@ -30741,6 +30873,42 @@
      "name": "doc",
      "args": [
       "Smooth hotbar selection frame override: continuous slot position, offset, scale and alpha. Replaces the vanilla selection highlight while active."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DiscordPresenceSet",
+   "id": 4282,
+   "request": "DiscordPresenceData",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      15
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "ui"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Custom Discord Rich Presence override via the host IPC client. Clears when disabled or expired."
      ]
     }
    ]

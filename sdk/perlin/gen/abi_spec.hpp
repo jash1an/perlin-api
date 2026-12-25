@@ -164,6 +164,7 @@ namespace perlin::abi {
         HurtColorOverride = 0x10B7,
         HudElementTransform = 0x10B8,
         HotbarSelectionOverride = 0x10B9,
+        DiscordPresenceSet = 0x10BA,
         SocketOpen = 0x1100,
         SocketSend = 0x1101,
         SocketClose = 0x1102,
@@ -2052,6 +2053,16 @@ namespace perlin::abi {
         static constexpr bool kHot = false;
         static constexpr std::string_view kName = "HotbarSelectionOverride";
         static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::DiscordPresenceSet> {
+        using Request = DiscordPresenceData;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 15;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "DiscordPresenceSet";
+        static constexpr std::string_view kCategory = "ui";
     };
     template <> struct OpSpec<Op::SocketOpen> {
         using Request = SocketOpenRequest;
@@ -5192,6 +5203,7 @@ namespace perlin::abi {
         case Op::HurtColorOverride: return OpSpec<Op::HurtColorOverride>::kPermission;
         case Op::HudElementTransform: return OpSpec<Op::HudElementTransform>::kPermission;
         case Op::HotbarSelectionOverride: return OpSpec<Op::HotbarSelectionOverride>::kPermission;
+        case Op::DiscordPresenceSet: return OpSpec<Op::DiscordPresenceSet>::kPermission;
         case Op::SocketOpen: return OpSpec<Op::SocketOpen>::kPermission;
         case Op::SocketSend: return OpSpec<Op::SocketSend>::kPermission;
         case Op::SocketClose: return OpSpec<Op::SocketClose>::kPermission;
@@ -5576,6 +5588,7 @@ namespace perlin::abi {
         case Op::HurtColorOverride: return Hosts::Client;
         case Op::HudElementTransform: return Hosts::Client;
         case Op::HotbarSelectionOverride: return Hosts::Client;
+        case Op::DiscordPresenceSet: return Hosts::Client;
         case Op::SocketOpen: return Hosts::Both;
         case Op::SocketSend: return Hosts::Both;
         case Op::SocketClose: return Hosts::Both;
@@ -6051,6 +6064,7 @@ namespace perlin::abi {
         case Op::HurtColorOverride: return "HurtColorOverride";
         case Op::HudElementTransform: return "HudElementTransform";
         case Op::HotbarSelectionOverride: return "HotbarSelectionOverride";
+        case Op::DiscordPresenceSet: return "DiscordPresenceSet";
         case Op::SocketOpen: return "SocketOpen";
         case Op::SocketSend: return "SocketSend";
         case Op::SocketClose: return "SocketClose";
@@ -6617,6 +6631,7 @@ namespace perlin::abi {
         case Op::HurtColorOverride: return "hurt_color_override";
         case Op::HudElementTransform: return "hud_element_transform";
         case Op::HotbarSelectionOverride: return "hotbar_selection_override";
+        case Op::DiscordPresenceSet: return "discord_presence_set";
         case Op::SocketOpen: return "socket_open";
         case Op::SocketSend: return "socket_send";
         case Op::SocketClose: return "socket_close";
@@ -6933,7 +6948,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 378> kAllOps = {
+    inline constexpr std::array<Op, 379> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -7091,6 +7106,7 @@ namespace perlin::abi {
         Op::HurtColorOverride,
         Op::HudElementTransform,
         Op::HotbarSelectionOverride,
+        Op::DiscordPresenceSet,
         Op::SocketOpen,
         Op::SocketSend,
         Op::SocketClose,

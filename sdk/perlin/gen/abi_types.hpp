@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 14;
+    inline constexpr uint32_t kSchemaVersion = 15;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 14;
+    inline constexpr uint32_t kApiRevision = 15;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -2375,6 +2375,18 @@ namespace perlin::abi {
         float dy = 0.0f;
         float scale = 1.0f;
         float alpha = 1.0f;
+        int32_t ticks = 2;
+    };
+
+    struct DiscordPresenceData {
+        bool enabled = false;
+        std::string appId;
+        std::string details;
+        std::string state;
+        std::string largeImage;
+        std::string largeText;
+        std::string smallImage;
+        std::string smallText;
         int32_t ticks = 2;
     };
 
