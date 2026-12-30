@@ -594,6 +594,12 @@ namespace perlin::abi::host {
         virtual Result<void> OpNotificationShow(Ctx&, const NotificationShowRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpMusicControl(Ctx&, const MusicControlRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<MusicStateGetResponse> OpMusicStateGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ChunkWork> OpChunkWorkGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpChunkTuneSet(Ctx&, const ChunkTuneSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpChunkRebuild(Ctx&, const ChunkRebuildRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorRatesSet(Ctx&, const ActorRatesSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ActorWork> OpActorWorkGet(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpMemoryTrim(Ctx&, const MemoryTrimRequest&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -1184,6 +1190,12 @@ namespace perlin::abi::host {
             table.template Handle<Op::NotificationShow>([this](Ctx& c, const NotificationShowRequest& r) { return OpNotificationShow(c, r); });
             table.template Handle<Op::MusicControl>([this](Ctx& c, const MusicControlRequest& r) { return OpMusicControl(c, r); });
             table.template Handle<Op::MusicStateGet>([this](Ctx& c) { return OpMusicStateGet(c); });
+            table.template Handle<Op::ChunkWorkGet>([this](Ctx& c) { return OpChunkWorkGet(c); });
+            table.template Handle<Op::ChunkTuneSet>([this](Ctx& c, const ChunkTuneSetRequest& r) { return OpChunkTuneSet(c, r); });
+            table.template Handle<Op::ChunkRebuild>([this](Ctx& c, const ChunkRebuildRequest& r) { return OpChunkRebuild(c, r); });
+            table.template Handle<Op::ActorRatesSet>([this](Ctx& c, const ActorRatesSetRequest& r) { return OpActorRatesSet(c, r); });
+            table.template Handle<Op::ActorWorkGet>([this](Ctx& c) { return OpActorWorkGet(c); });
+            table.template Handle<Op::MemoryTrim>([this](Ctx& c, const MemoryTrimRequest& r) { return OpMemoryTrim(c, r); });
         }
     };
 }

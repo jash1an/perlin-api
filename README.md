@@ -54,3 +54,5 @@ For revision 7, see [Lighting and authoritative server actors](docs/REVISION7.md
 [Revision 26: packets, forms, input, items, chat, HUD, rendering and system access](docs/REVISION26.md)
 
 [Revision 27: culling](docs/REVISION27.md)
+
+[Revision 28: performance control](docs/REVISION28.md)

@@ -593,6 +593,12 @@ inline constexpr std::uint32_t kClientOps[] = {
     0x9C15,
     0x9C16,
     0x9C17,
+    0x9D00,
+    0x9D01,
+    0x9D02,
+    0x9D03,
+    0x9D04,
+    0x9D05,
 };
 inline constexpr std::uint32_t kClientEvents[] = {
     1,

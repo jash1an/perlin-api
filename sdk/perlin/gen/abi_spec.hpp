@@ -698,6 +698,12 @@ namespace perlin::abi {
         NotificationShow = 0x9C15,
         MusicControl = 0x9C16,
         MusicStateGet = 0x9C17,
+        ChunkWorkGet = 0x9D00,
+        ChunkTuneSet = 0x9D01,
+        ChunkRebuild = 0x9D02,
+        ActorRatesSet = 0x9D03,
+        ActorWorkGet = 0x9D04,
+        MemoryTrim = 0x9D05,
     };
 
     enum class Event : uint32_t {
@@ -7740,6 +7746,66 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "MusicStateGet";
         static constexpr std::string_view kCategory = "audio";
     };
+    template <> struct OpSpec<Op::ChunkWorkGet> {
+        using Request = Nothing;
+        using Response = ChunkWork;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "ChunkWorkGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ChunkTuneSet> {
+        using Request = ChunkTuneSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChunkTuneSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ChunkRebuild> {
+        using Request = ChunkRebuildRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ChunkRebuild";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorRatesSet> {
+        using Request = ActorRatesSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorRatesSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ActorWorkGet> {
+        using Request = Nothing;
+        using Response = ActorWork;
+        static constexpr uint32_t kPermission = 0u;
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = true;
+        static constexpr std::string_view kName = "ActorWorkGet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::MemoryTrim> {
+        using Request = MemoryTrimRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 28;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "MemoryTrim";
+        static constexpr std::string_view kCategory = "core";
+    };
 
     template <Event E> struct EventSpec;
     template <> struct EventSpec<Event::Load> {
@@ -9509,6 +9575,12 @@ namespace perlin::abi {
         case Op::NotificationShow: return OpSpec<Op::NotificationShow>::kPermission;
         case Op::MusicControl: return OpSpec<Op::MusicControl>::kPermission;
         case Op::MusicStateGet: return OpSpec<Op::MusicStateGet>::kPermission;
+        case Op::ChunkWorkGet: return OpSpec<Op::ChunkWorkGet>::kPermission;
+        case Op::ChunkTuneSet: return OpSpec<Op::ChunkTuneSet>::kPermission;
+        case Op::ChunkRebuild: return OpSpec<Op::ChunkRebuild>::kPermission;
+        case Op::ActorRatesSet: return OpSpec<Op::ActorRatesSet>::kPermission;
+        case Op::ActorWorkGet: return OpSpec<Op::ActorWorkGet>::kPermission;
+        case Op::MemoryTrim: return OpSpec<Op::MemoryTrim>::kPermission;
         }
         return 0;
     }
@@ -10206,6 +10278,12 @@ namespace perlin::abi {
         case Op::NotificationShow: return Hosts::Client;
         case Op::MusicControl: return Hosts::Client;
         case Op::MusicStateGet: return Hosts::Client;
+        case Op::ChunkWorkGet: return Hosts::Client;
+        case Op::ChunkTuneSet: return Hosts::Client;
+        case Op::ChunkRebuild: return Hosts::Client;
+        case Op::ActorRatesSet: return Hosts::Client;
+        case Op::ActorWorkGet: return Hosts::Client;
+        case Op::MemoryTrim: return Hosts::Client;
         }
         return Hosts::Both;
     }
@@ -11028,6 +11106,12 @@ namespace perlin::abi {
         case Op::NotificationShow: return "NotificationShow";
         case Op::MusicControl: return "MusicControl";
         case Op::MusicStateGet: return "MusicStateGet";
+        case Op::ChunkWorkGet: return "ChunkWorkGet";
+        case Op::ChunkTuneSet: return "ChunkTuneSet";
+        case Op::ChunkRebuild: return "ChunkRebuild";
+        case Op::ActorRatesSet: return "ActorRatesSet";
+        case Op::ActorWorkGet: return "ActorWorkGet";
+        case Op::MemoryTrim: return "MemoryTrim";
         }
         return "?";
     }
@@ -11975,6 +12059,12 @@ namespace perlin::abi {
         case Op::NotificationShow: return "notification_show";
         case Op::MusicControl: return "music_control";
         case Op::MusicStateGet: return "music_state_get";
+        case Op::ChunkWorkGet: return "chunk_work_get";
+        case Op::ChunkTuneSet: return "chunk_tune_set";
+        case Op::ChunkRebuild: return "chunk_rebuild";
+        case Op::ActorRatesSet: return "actor_rates_set";
+        case Op::ActorWorkGet: return "actor_work_get";
+        case Op::MemoryTrim: return "memory_trim";
         }
         return {};
     }
@@ -12104,7 +12194,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 691> kAllOps = {
+    inline constexpr std::array<Op, 697> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -12796,6 +12886,12 @@ namespace perlin::abi {
         Op::NotificationShow,
         Op::MusicControl,
         Op::MusicStateGet,
+        Op::ChunkWorkGet,
+        Op::ChunkTuneSet,
+        Op::ChunkRebuild,
+        Op::ActorRatesSet,
+        Op::ActorWorkGet,
+        Op::MemoryTrim,
     };
     inline constexpr std::array<Event, 119> kAllEvents = {
         Event::Load,

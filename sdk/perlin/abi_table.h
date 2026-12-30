@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 27
+#define PERLIN_ABI_VERSION 28
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -694,7 +694,13 @@
     X(NarratorSay, 0x9C14, NarratorSayRequest, Nothing, None, Client) \
     X(NotificationShow, 0x9C15, NotificationShowRequest, Nothing, Control, Client) \
     X(MusicControl, 0x9C16, MusicControlRequest, Nothing, Control, Client) \
-    X(MusicStateGet, 0x9C17, Nothing, MusicStateGetResponse, None, Client)
+    X(MusicStateGet, 0x9C17, Nothing, MusicStateGetResponse, None, Client) \
+    X(ChunkWorkGet, 0x9D00, Nothing, ChunkWork, None, Client) \
+    X(ChunkTuneSet, 0x9D01, ChunkTuneSetRequest, Nothing, Control, Client) \
+    X(ChunkRebuild, 0x9D02, ChunkRebuildRequest, Nothing, Control, Client) \
+    X(ActorRatesSet, 0x9D03, ActorRatesSetRequest, Nothing, None, Client) \
+    X(ActorWorkGet, 0x9D04, Nothing, ActorWork, None, Client) \
+    X(MemoryTrim, 0x9D05, MemoryTrimRequest, Nothing, Control, Client)
 
 #define PERLIN_ABI_EVENTS(X) \
     X(Load, 1, EventNothing, Both, Internal) \

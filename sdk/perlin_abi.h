@@ -174,9 +174,9 @@ static inline int32_t perlin_invoke(uint32_t op, const perlin_writer* request, p
     return -6;
 }
 
-#define PERLIN_SCHEMA_VERSION 27
+#define PERLIN_SCHEMA_VERSION 28
 #define PERLIN_API_VERSION (1u)
-#define PERLIN_API_REVISION (27u)
+#define PERLIN_API_REVISION (28u)
 #define PERLIN_API_OLDEST_REVISION (1u)
 #define PERLIN_NEED_MORE_BASE (16)
 #define PERLIN_EVENT_CANCEL (1u)
@@ -1636,6 +1636,12 @@ enum PerlinOpId {
     PERLIN_OP_NOTIFICATION_SHOW = 0x9C15,
     PERLIN_OP_MUSIC_CONTROL = 0x9C16,
     PERLIN_OP_MUSIC_STATE_GET = 0x9C17,
+    PERLIN_OP_CHUNK_WORK_GET = 0x9D00,
+    PERLIN_OP_CHUNK_TUNE_SET = 0x9D01,
+    PERLIN_OP_CHUNK_REBUILD = 0x9D02,
+    PERLIN_OP_ACTOR_RATES_SET = 0x9D03,
+    PERLIN_OP_ACTOR_WORK_GET = 0x9D04,
+    PERLIN_OP_MEMORY_TRIM = 0x9D05,
 };
 enum PerlinEventId {
     PERLIN_EVENT_LOAD = 1,
@@ -2762,6 +2768,14 @@ typedef struct PerlinCullBlockEntitiesSetRequest PerlinCullBlockEntitiesSetReque
 typedef struct PerlinCullSectionsGetRequest PerlinCullSectionsGetRequest;
 typedef struct PerlinCullSectionsGetResponse PerlinCullSectionsGetResponse;
 typedef struct PerlinCullSectionsSetRequest PerlinCullSectionsSetRequest;
+typedef struct PerlinChunkWork PerlinChunkWork;
+typedef struct PerlinChunkTune PerlinChunkTune;
+typedef struct PerlinActorRate PerlinActorRate;
+typedef struct PerlinActorWork PerlinActorWork;
+typedef struct PerlinChunkTuneSetRequest PerlinChunkTuneSetRequest;
+typedef struct PerlinChunkRebuildRequest PerlinChunkRebuildRequest;
+typedef struct PerlinActorRatesSetRequest PerlinActorRatesSetRequest;
+typedef struct PerlinMemoryTrimRequest PerlinMemoryTrimRequest;
 typedef struct PerlinTimerSpec PerlinTimerSpec;
 typedef struct PerlinTimerInfo PerlinTimerInfo;
 typedef struct PerlinTimerListResponse PerlinTimerListResponse;
@@ -2940,6 +2954,7 @@ typedef struct PerlinList_CullBox { PerlinCullBox* data; uint32_t len; } PerlinL
 typedef struct PerlinList_CullBlockEntity { PerlinCullBlockEntity* data; uint32_t len; } PerlinList_CullBlockEntity;
 typedef struct PerlinList_CullCell { PerlinCullCell* data; uint32_t len; } PerlinList_CullCell;
 typedef struct PerlinList_CullSection { PerlinCullSection* data; uint32_t len; } PerlinList_CullSection;
+typedef struct PerlinList_ActorRate { PerlinActorRate* data; uint32_t len; } PerlinList_ActorRate;
 typedef struct PerlinList_TimerInfo { PerlinTimerInfo* data; uint32_t len; } PerlinList_TimerInfo;
 typedef struct PerlinList_DataJobInfo { PerlinDataJobInfo* data; uint32_t len; } PerlinList_DataJobInfo;
 typedef struct PerlinList_ServerMobStatus { PerlinServerMobStatus* data; uint32_t len; } PerlinList_ServerMobStatus;
@@ -8796,6 +8811,46 @@ struct PerlinCullSectionsSetRequest {
     PerlinList_CullCell hidden;
     int32_t ticks;
 };
+struct PerlinChunkWork {
+    uint32_t waiting;
+    uint32_t meshing;
+    uint32_t maxMeshing;
+    uint32_t uploads;
+    uint32_t meshed;
+    uint32_t shown;
+    uint32_t frameUploads;
+    uint64_t frameUploadBytes;
+    float uploadMs;
+};
+struct PerlinChunkTune {
+    int32_t maxMeshing;
+    int32_t maxUploads;
+    float uploadMs;
+    uint8_t pause;
+};
+struct PerlinActorRate {
+    perlin_str type;
+    float minDistance;
+    float fps;
+};
+struct PerlinActorWork {
+    uint32_t posesBuilt;
+    uint32_t posesKept;
+};
+struct PerlinChunkTuneSetRequest {
+    PerlinChunkTune tune;
+    int32_t ticks;
+};
+struct PerlinChunkRebuildRequest {
+    PerlinList_Pair_I32_I32 chunks;
+};
+struct PerlinActorRatesSetRequest {
+    PerlinList_ActorRate rates;
+    int32_t ticks;
+};
+struct PerlinMemoryTrimRequest {
+    uint8_t chunkCaches;
+};
 struct PerlinTimerSpec {
     uint32_t id;
     uint32_t delayMs;
@@ -10895,6 +10950,22 @@ static inline void perlin_write_CullSectionsGetResponse(perlin_writer* w, const 
 static inline void perlin_read_CullSectionsGetResponse(perlin_reader* r, PerlinCullSectionsGetResponse* v, perlin_arena* a);
 static inline void perlin_write_CullSectionsSetRequest(perlin_writer* w, const PerlinCullSectionsSetRequest* v);
 static inline void perlin_read_CullSectionsSetRequest(perlin_reader* r, PerlinCullSectionsSetRequest* v, perlin_arena* a);
+static inline void perlin_write_ChunkWork(perlin_writer* w, const PerlinChunkWork* v);
+static inline void perlin_read_ChunkWork(perlin_reader* r, PerlinChunkWork* v, perlin_arena* a);
+static inline void perlin_write_ChunkTune(perlin_writer* w, const PerlinChunkTune* v);
+static inline void perlin_read_ChunkTune(perlin_reader* r, PerlinChunkTune* v, perlin_arena* a);
+static inline void perlin_write_ActorRate(perlin_writer* w, const PerlinActorRate* v);
+static inline void perlin_read_ActorRate(perlin_reader* r, PerlinActorRate* v, perlin_arena* a);
+static inline void perlin_write_ActorWork(perlin_writer* w, const PerlinActorWork* v);
+static inline void perlin_read_ActorWork(perlin_reader* r, PerlinActorWork* v, perlin_arena* a);
+static inline void perlin_write_ChunkTuneSetRequest(perlin_writer* w, const PerlinChunkTuneSetRequest* v);
+static inline void perlin_read_ChunkTuneSetRequest(perlin_reader* r, PerlinChunkTuneSetRequest* v, perlin_arena* a);
+static inline void perlin_write_ChunkRebuildRequest(perlin_writer* w, const PerlinChunkRebuildRequest* v);
+static inline void perlin_read_ChunkRebuildRequest(perlin_reader* r, PerlinChunkRebuildRequest* v, perlin_arena* a);
+static inline void perlin_write_ActorRatesSetRequest(perlin_writer* w, const PerlinActorRatesSetRequest* v);
+static inline void perlin_read_ActorRatesSetRequest(perlin_reader* r, PerlinActorRatesSetRequest* v, perlin_arena* a);
+static inline void perlin_write_MemoryTrimRequest(perlin_writer* w, const PerlinMemoryTrimRequest* v);
+static inline void perlin_read_MemoryTrimRequest(perlin_reader* r, PerlinMemoryTrimRequest* v, perlin_arena* a);
 static inline void perlin_write_TimerSpec(perlin_writer* w, const PerlinTimerSpec* v);
 static inline void perlin_read_TimerSpec(perlin_reader* r, PerlinTimerSpec* v, perlin_arena* a);
 static inline void perlin_write_TimerInfo(perlin_writer* w, const PerlinTimerInfo* v);
@@ -11249,6 +11320,8 @@ static inline void perlin_write_List_CullCell(perlin_writer* w, const PerlinList
 static inline void perlin_read_List_CullCell(perlin_reader* r, PerlinList_CullCell* v, perlin_arena* a);
 static inline void perlin_write_List_CullSection(perlin_writer* w, const PerlinList_CullSection* v);
 static inline void perlin_read_List_CullSection(perlin_reader* r, PerlinList_CullSection* v, perlin_arena* a);
+static inline void perlin_write_List_ActorRate(perlin_writer* w, const PerlinList_ActorRate* v);
+static inline void perlin_read_List_ActorRate(perlin_reader* r, PerlinList_ActorRate* v, perlin_arena* a);
 static inline void perlin_write_List_TimerInfo(perlin_writer* w, const PerlinList_TimerInfo* v);
 static inline void perlin_read_List_TimerInfo(perlin_reader* r, PerlinList_TimerInfo* v, perlin_arena* a);
 static inline void perlin_write_List_DataJobInfo(perlin_writer* w, const PerlinList_DataJobInfo* v);
@@ -27984,6 +28057,126 @@ static inline void perlin_read_CullSectionsSetRequest(perlin_reader* r, PerlinCu
     perlin_read_List_CullCell(r, &v->hidden, a);
     v->ticks = (int32_t)perlin_r_i32(r);
 }
+static inline void perlin_write_ChunkWork(perlin_writer* w, const PerlinChunkWork* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->waiting));
+    perlin_w_u32(w, (uint32_t)(v->meshing));
+    perlin_w_u32(w, (uint32_t)(v->maxMeshing));
+    perlin_w_u32(w, (uint32_t)(v->uploads));
+    perlin_w_u32(w, (uint32_t)(v->meshed));
+    perlin_w_u32(w, (uint32_t)(v->shown));
+    perlin_w_u32(w, (uint32_t)(v->frameUploads));
+    perlin_w_u64(w, (uint64_t)(v->frameUploadBytes));
+    perlin_w_f32(w, (float)(v->uploadMs));
+}
+static inline void perlin_read_ChunkWork(perlin_reader* r, PerlinChunkWork* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->waiting = (uint32_t)perlin_r_u32(r);
+    v->meshing = (uint32_t)perlin_r_u32(r);
+    v->maxMeshing = (uint32_t)perlin_r_u32(r);
+    v->uploads = (uint32_t)perlin_r_u32(r);
+    v->meshed = (uint32_t)perlin_r_u32(r);
+    v->shown = (uint32_t)perlin_r_u32(r);
+    v->frameUploads = (uint32_t)perlin_r_u32(r);
+    v->frameUploadBytes = (uint64_t)perlin_r_u64(r);
+    v->uploadMs = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_ChunkTune(perlin_writer* w, const PerlinChunkTune* v) {
+    (void)w;
+    (void)v;
+    perlin_w_i32(w, (int32_t)(v->maxMeshing));
+    perlin_w_i32(w, (int32_t)(v->maxUploads));
+    perlin_w_f32(w, (float)(v->uploadMs));
+    perlin_w_u8(w, (uint8_t)(v->pause));
+}
+static inline void perlin_read_ChunkTune(perlin_reader* r, PerlinChunkTune* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->maxMeshing = (int32_t)perlin_r_i32(r);
+    v->maxUploads = (int32_t)perlin_r_i32(r);
+    v->uploadMs = (float)perlin_r_f32(r);
+    v->pause = (uint8_t)perlin_r_u8(r);
+}
+static inline void perlin_write_ActorRate(perlin_writer* w, const PerlinActorRate* v) {
+    (void)w;
+    (void)v;
+    perlin_w_str(w, v->type);
+    perlin_w_f32(w, (float)(v->minDistance));
+    perlin_w_f32(w, (float)(v->fps));
+}
+static inline void perlin_read_ActorRate(perlin_reader* r, PerlinActorRate* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->type = perlin_r_str(r);
+    v->minDistance = (float)perlin_r_f32(r);
+    v->fps = (float)perlin_r_f32(r);
+}
+static inline void perlin_write_ActorWork(perlin_writer* w, const PerlinActorWork* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u32(w, (uint32_t)(v->posesBuilt));
+    perlin_w_u32(w, (uint32_t)(v->posesKept));
+}
+static inline void perlin_read_ActorWork(perlin_reader* r, PerlinActorWork* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->posesBuilt = (uint32_t)perlin_r_u32(r);
+    v->posesKept = (uint32_t)perlin_r_u32(r);
+}
+static inline void perlin_write_ChunkTuneSetRequest(perlin_writer* w, const PerlinChunkTuneSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_ChunkTune(w, &v->tune);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_ChunkTuneSetRequest(perlin_reader* r, PerlinChunkTuneSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_ChunkTune(r, &v->tune, a);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_ChunkRebuildRequest(perlin_writer* w, const PerlinChunkRebuildRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_Pair_I32_I32(w, &v->chunks);
+}
+static inline void perlin_read_ChunkRebuildRequest(perlin_reader* r, PerlinChunkRebuildRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_Pair_I32_I32(r, &v->chunks, a);
+}
+static inline void perlin_write_ActorRatesSetRequest(perlin_writer* w, const PerlinActorRatesSetRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_write_List_ActorRate(w, &v->rates);
+    perlin_w_i32(w, (int32_t)(v->ticks));
+}
+static inline void perlin_read_ActorRatesSetRequest(perlin_reader* r, PerlinActorRatesSetRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    perlin_read_List_ActorRate(r, &v->rates, a);
+    v->ticks = (int32_t)perlin_r_i32(r);
+}
+static inline void perlin_write_MemoryTrimRequest(perlin_writer* w, const PerlinMemoryTrimRequest* v) {
+    (void)w;
+    (void)v;
+    perlin_w_u8(w, (uint8_t)(v->chunkCaches));
+}
+static inline void perlin_read_MemoryTrimRequest(perlin_reader* r, PerlinMemoryTrimRequest* v, perlin_arena* a) {
+    (void)r;
+    (void)a;
+    PERLIN_ABI_MEMSET(v, 0, sizeof *v);
+    v->chunkCaches = (uint8_t)perlin_r_u8(r);
+}
 static inline void perlin_write_TimerSpec(perlin_writer* w, const PerlinTimerSpec* v) {
     (void)w;
     (void)v;
@@ -30863,6 +31056,23 @@ static inline void perlin_read_List_CullSection(perlin_reader* r, PerlinList_Cul
     if (!v->data) { r->failed = 1; v->len = 0; return; }
     for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
         perlin_read_CullSection(r, &v->data[k_], a);
+    }
+}
+static inline void perlin_write_List_ActorRate(perlin_writer* w, const PerlinList_ActorRate* v) {
+    perlin_w_u32(w, v->len);
+    for (uint32_t k_ = 0; k_ < v->len; k_++) {
+        perlin_write_ActorRate(w, &v->data[k_]);
+    }
+}
+static inline void perlin_read_List_ActorRate(perlin_reader* r, PerlinList_ActorRate* v, perlin_arena* a) {
+    v->len = perlin_r_u32(r);
+    v->data = NULL;
+    if (r->failed || v->len == 0) { v->len = 0; return; }
+    if ((size_t)v->len > (size_t)(r->end - r->p)) { r->failed = 1; v->len = 0; return; }
+    v->data = (PerlinActorRate*)perlin_arena_alloc(a, sizeof(*v->data) * v->len);
+    if (!v->data) { r->failed = 1; v->len = 0; return; }
+    for (uint32_t k_ = 0; k_ < v->len && !r->failed; k_++) {
+        perlin_read_ActorRate(r, &v->data[k_], a);
     }
 }
 static inline void perlin_write_List_TimerInfo(perlin_writer* w, const PerlinList_TimerInfo* v) {
@@ -39372,6 +39582,74 @@ static inline int32_t perlin_music_state_get(PerlinMusicStateGetResponse* out, p
     perlin_reader* r = &rb_;
     perlin_read_MusicStateGetResponse(r, &(*out), a);
     return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_chunk_work_get(PerlinChunkWork* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CHUNK_WORK_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ChunkWork(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_chunk_tune_set(const PerlinChunkTuneSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ChunkTuneSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CHUNK_TUNE_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_chunk_rebuild(const PerlinChunkRebuildRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ChunkRebuildRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_CHUNK_REBUILD, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_actor_rates_set(const PerlinActorRatesSetRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_ActorRatesSetRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_ACTOR_RATES_SET, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
+}
+static inline int32_t perlin_actor_work_get(PerlinActorWork* out, perlin_arena* a) {
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_ACTOR_WORK_GET, NULL, &rb_, a);
+    if (rc_ < 0) return rc_;
+    perlin_reader* r = &rb_;
+    perlin_read_ActorWork(r, &(*out), a);
+    return rb_.failed ? -6 : 0;
+}
+static inline int32_t perlin_memory_trim(const PerlinMemoryTrimRequest* in, perlin_arena* a) {
+    size_t mark_ = a->used;
+    uint32_t room_ = (uint32_t)(a->cap > a->used + 8 ? (a->cap - a->used - 8) / 2 : 0);
+    perlin_writer wb_ = perlin_writer_make(perlin_arena_alloc(a, room_), room_);
+    perlin_writer* w = &wb_;
+    perlin_write_MemoryTrimRequest(w, &(*in));
+    if (!wb_.data || wb_.overflow) { a->used = mark_; return -3; }
+    a->used = mark_ + ((size_t)(wb_.data - (a->base + mark_))) + wb_.len;
+    perlin_reader rb_;
+    int32_t rc_ = perlin_invoke(PERLIN_OP_MEMORY_TRIM, &wb_, &rb_, a);
+    if (rc_ < 0) return rc_;
+    return 0;
 }
 
 static inline int perlin_decode_event_tick(const void* data, uint32_t len, PerlinEventTick* out, perlin_arena* a) {

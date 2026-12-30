@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v27)
+# Perlin mod API reference (schema v28)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -717,6 +717,12 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9C15 | NotificationShow | `perlin_notification_show` | [NotificationShowRequest](#notificationshowrequest) | - | client | Control | Desktop notification, only while the window is not focused `@since(26)` `@category(ui)` |
 | 0x9C16 | MusicControl | `perlin_music_control` | [MusicControlRequest](#musiccontrolrequest) | - | client | Control | Play a music definition of the game. Empty stops the music; hold keeps the game from starting its own `@since(26)` `@category(audio)` |
 | 0x9C17 | MusicStateGet | `perlin_music_state_get` | - | [MusicStateGetResponse](#musicstategetresponse) | client | - | `@since(26)` `@category(audio)` |
+| 0x9D00 | ChunkWorkGet | `perlin_chunk_work_get` | - | [ChunkWork](#chunkwork) | client | - | `@since(28)` `@category(render)` `@hot` |
+| 0x9D01 | ChunkTuneSet | `perlin_chunk_tune_set` | [ChunkTuneSetRequest](#chunktunesetrequest) | - | client | Control | Pace of meshing and uploads. Shown columns around the player are never held back, so block changes there appear at once. The defaults clear it `@since(28)` `@category(render)` |
+| 0x9D02 | ChunkRebuild | `perlin_chunk_rebuild` | [ChunkRebuildRequest](#chunkrebuildrequest) | - | client | Control | Queue a new mesh for loaded columns in view distance; others are ignored. The old mesh stays until the new one is ready `@since(28)` `@category(render)` |
+| 0x9D03 | ActorRatesSet | `perlin_actor_rates_set` | [ActorRatesSetRequest](#actorratessetrequest) | - | client | - | Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list `@since(28)` `@category(render)` |
+| 0x9D04 | ActorWorkGet | `perlin_actor_work_get` | - | [ActorWork](#actorwork) | client | - | `@since(28)` `@category(render)` `@hot` |
+| 0x9D05 | MemoryTrim | `perlin_memory_trim` | [MemoryTrimRequest](#memorytrimrequest) | - | client | Control | Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable `@since(28)` `@category(core)` |
 
 ## Events
 
@@ -10219,6 +10225,74 @@ Counts of the last frame
 |---|---|---|---|
 | hidden | list&lt;[CullCell](#cullcell)&gt; |  | `@max(16384)` |
 | ticks | `i32` |  |  |
+
+### ChunkWork
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| waiting | `u32` |  | columns that need a new mesh |
+| meshing | `u32` |  | on the workers now |
+| maxMeshing | `u32` |  | most at the same time |
+| uploads | `u32` |  | finished meshes that wait for the GPU |
+| meshed | `u32` |  | columns with a mesh |
+| shown | `u32` |  | columns on the GPU |
+| frameUploads | `u32` |  | in the last frame |
+| frameUploadBytes | `u64` |  | `@unit(bytes)` |
+| uploadMs | `f32` |  | `@unit(ms)` time a frame may spend on uploads now |
+
+### ChunkTune
+
+Negative keeps what the game chose. With several plugins the lowest value counts
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| maxMeshing | `i32` | -1 | columns on the workers at the same time, from 1 up to ChunkWork.maxMeshing |
+| maxUploads | `i32` | -1 | meshes for each frame, at least 1 |
+| uploadMs | `f32` | -1 | `@unit(ms)` 0.1 to 16; more than the game chose loads faster and costs frame time |
+| pause | `bool` |  | start nothing new. Needs a lease of 1 to 200 ticks |
+
+### ActorRate
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| type | `string` |  | `@max(256)` such as minecraft:cow; empty is every actor |
+| minDistance | `f32` |  | `@unit(blocks)` only actors at least this far away |
+| fps | `f32` |  | 1 to 240: how often the pose may be built again |
+
+### ActorWork
+
+Of the last frame
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| posesBuilt | `u32` |  |  |
+| posesKept | `u32` |  | kept because of ActorRatesSet |
+
+### ChunkTuneSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| tune | [ChunkTune](#chunktune) |  |  |
+| ticks | `i32` |  |  |
+
+### ChunkRebuildRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| chunks | list&lt;pair&lt;`i32`, `i32`&gt;&gt; |  | `@max(256)` chunk coordinates |
+
+### ActorRatesSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| rates | list&lt;[ActorRate](#actorrate)&gt; |  | `@max(64)` |
+| ticks | `i32` |  |  |
+
+### MemoryTrimRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| chunkCaches | `bool` |  | also drop spare chunk buffers |
 
 ### TimerSpec
 

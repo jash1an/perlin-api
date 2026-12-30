@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 27,
+ "version": 28,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 27,
-    "text": "27"
+    "value": 28,
+    "text": "28"
    },
    "tags": [
     {
@@ -45413,6 +45413,444 @@
    ]
   },
   {
+   "name": "ChunkWork",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "waiting",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "columns that need a new mesh"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "meshing",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "on the workers now"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "maxMeshing",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "most at the same time"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "uploads",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "finished meshes that wait for the GPU"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "meshed",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "columns with a mesh"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shown",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "columns on the GPU"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "frameUploads",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "in the last frame"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "frameUploadBytes",
+     "type": "u64",
+     "default": null,
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "bytes"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "uploadMs",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "ms"
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "time a frame may spend on uploads now"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChunkTune",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Negative keeps what the game chose. With several plugins the lowest value counts"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "maxMeshing",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "columns on the workers at the same time, from 1 up to ChunkWork.maxMeshing"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "maxUploads",
+     "type": "i32",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "meshes for each frame, at least 1"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "uploadMs",
+     "type": "f32",
+     "default": {
+      "kind": "int",
+      "value": -1,
+      "text": "-1"
+     },
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "ms"
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "0.1 to 16; more than the game chose loads faster and costs frame time"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "pause",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "start nothing new. Needs a lease of 1 to 200 ticks"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorRate",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "type",
+     "type": "string",
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        256
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "such as minecraft:cow; empty is every actor"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "minDistance",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "unit",
+       "args": [
+        "blocks"
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "only actors at least this far away"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "f32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "1 to 240: how often the pose may be built again"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorWork",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Of the last frame"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "posesBuilt",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "posesKept",
+     "type": "u32",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "kept because of ActorRatesSet"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChunkTuneSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "tune",
+     "type": "ChunkTune",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ChunkRebuildRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "chunks",
+     "type": {
+      "generic": "list",
+      "args": [
+       {
+        "generic": "pair",
+        "args": [
+         "i32",
+         "i32"
+        ]
+       }
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        256
+       ]
+      },
+      {
+       "name": "doc",
+       "args": [
+        "chunk coordinates"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorRatesSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "rates",
+     "type": {
+      "generic": "list",
+      "args": [
+       "ActorRate"
+      ]
+     },
+     "default": null,
+     "tags": [
+      {
+       "name": "max",
+       "args": [
+        64
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ticks",
+     "type": "i32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "MemoryTrimRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "chunkCaches",
+     "type": "bool",
+     "default": null,
+     "tags": [
+      {
+       "name": "doc",
+       "args": [
+        "also drop spare chunk buffers"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "name": "TimerSpec",
    "synthetic": false,
    "tags": [
@@ -69661,6 +70099,242 @@
      "name": "category",
      "args": [
       "audio"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChunkWorkGet",
+   "id": 40192,
+   "request": null,
+   "response": "ChunkWork",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "ChunkTuneSet",
+   "id": 40193,
+   "request": "ChunkTuneSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pace of meshing and uploads. Shown columns around the player are never held back, so block changes there appear at once. The defaults clear it"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ChunkRebuild",
+   "id": 40194,
+   "request": "ChunkRebuildRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Queue a new mesh for loaded columns in view distance; others are ignored. The old mesh stays until the new one is ready"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorRatesSet",
+   "id": 40195,
+   "request": "ActorRatesSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorWorkGet",
+   "id": 40196,
+   "request": null,
+   "response": "ActorWork",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "hot",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "MemoryTrim",
+   "id": 40197,
+   "request": "MemoryTrimRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      28
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "core"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable"
      ]
     }
    ]

@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 27;
+    inline constexpr uint32_t kSchemaVersion = 28;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 27;
+    inline constexpr uint32_t kApiRevision = 28;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -7683,6 +7683,54 @@ namespace perlin::abi {
     struct CullSectionsSetRequest {
         std::vector<CullCell> hidden;
         int32_t ticks{};
+    };
+
+    struct ChunkWork {
+        uint32_t waiting{};
+        uint32_t meshing{};
+        uint32_t maxMeshing{};
+        uint32_t uploads{};
+        uint32_t meshed{};
+        uint32_t shown{};
+        uint32_t frameUploads{};
+        uint64_t frameUploadBytes{};
+        float uploadMs{};
+    };
+
+    struct ChunkTune {
+        int32_t maxMeshing = -1;
+        int32_t maxUploads = -1;
+        float uploadMs = -1.0f;
+        bool pause{};
+    };
+
+    struct ActorRate {
+        std::string type;
+        float minDistance{};
+        float fps{};
+    };
+
+    struct ActorWork {
+        uint32_t posesBuilt{};
+        uint32_t posesKept{};
+    };
+
+    struct ChunkTuneSetRequest {
+        ChunkTune tune;
+        int32_t ticks{};
+    };
+
+    struct ChunkRebuildRequest {
+        std::vector<std::pair<int32_t, int32_t>> chunks;
+    };
+
+    struct ActorRatesSetRequest {
+        std::vector<ActorRate> rates;
+        int32_t ticks{};
+    };
+
+    struct MemoryTrimRequest {
+        bool chunkCaches{};
     };
 
     struct TimerSpec {

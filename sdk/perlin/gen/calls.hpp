@@ -2075,4 +2075,22 @@ namespace perlin::api {
     inline ::perlin::Result<::perlin::abi::MusicStateGetResponse> music_state_get() {
         return ::perlin::call<::perlin::abi::Op::MusicStateGet>();
     }
+    inline ::perlin::Result<::perlin::abi::ChunkWork> chunk_work_get() {
+        return ::perlin::call<::perlin::abi::Op::ChunkWorkGet>();
+    }
+    inline ::perlin::Result<void> chunk_tune_set(::perlin::abi::ChunkTune tune, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::ChunkTuneSet>(::perlin::abi::ChunkTuneSetRequest{std::move(tune), ticks});
+    }
+    inline ::perlin::Result<void> chunk_rebuild(std::vector<std::pair<int32_t, int32_t>> chunks) {
+        return ::perlin::call<::perlin::abi::Op::ChunkRebuild>(::perlin::abi::ChunkRebuildRequest{std::move(chunks)});
+    }
+    inline ::perlin::Result<void> actor_rates_set(std::vector<::perlin::abi::ActorRate> rates, int32_t ticks) {
+        return ::perlin::call<::perlin::abi::Op::ActorRatesSet>(::perlin::abi::ActorRatesSetRequest{std::move(rates), ticks});
+    }
+    inline ::perlin::Result<::perlin::abi::ActorWork> actor_work_get() {
+        return ::perlin::call<::perlin::abi::Op::ActorWorkGet>();
+    }
+    inline ::perlin::Result<void> memory_trim(bool chunkCaches) {
+        return ::perlin::call<::perlin::abi::Op::MemoryTrim>(::perlin::abi::MemoryTrimRequest{chunkCaches});
+    }
 }

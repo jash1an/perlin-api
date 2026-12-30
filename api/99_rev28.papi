@@ -1,0 +1,25 @@
+# Revision 28: performance. What the client spends on chunks and actors and its memory.
+# Settings belong to the calling plugin and end when it stops. `ticks` = 0 keeps one until it is replaced or cleared.
+
+struct ChunkWork @since(28) {
+    waiting: u32 @doc("columns that need a new mesh"); meshing: u32 @doc("on the workers now"); maxMeshing: u32 @doc("most at the same time");
+    uploads: u32 @doc("finished meshes that wait for the GPU"); meshed: u32 @doc("columns with a mesh"); shown: u32 @doc("columns on the GPU");
+    frameUploads: u32 @doc("in the last frame"); frameUploadBytes: u64 @unit(bytes); uploadMs: f32 @unit(ms) @doc("time a frame may spend on uploads now");
+}
+struct ChunkTune @since(28) @doc("Negative keeps what the game chose. With several plugins the lowest value counts") {
+    maxMeshing: i32 = -1 @doc("columns on the workers at the same time, from 1 up to ChunkWork.maxMeshing"); maxUploads: i32 = -1 @doc("meshes for each frame, at least 1");
+    uploadMs: f32 = -1 @unit(ms) @doc("0.1 to 16; more than the game chose loads faster and costs frame time");
+    pause: bool @doc("start nothing new. Needs a lease of 1 to 200 ticks");
+}
+struct ActorRate @since(28) {
+    type: string @max(256) @doc("such as minecraft:cow; empty is every actor"); minDistance: f32 @unit(blocks) @doc("only actors at least this far away");
+    fps: f32 @doc("1 to 240: how often the pose may be built again");
+}
+struct ActorWork @since(28) @doc("Of the last frame") { posesBuilt: u32; posesKept: u32 @doc("kept because of ActorRatesSet"); }
+
+op ChunkWorkGet = 0x9D00 @since(28) @hosts(client) @category(render) @hot -> ChunkWork;
+op ChunkTuneSet = 0x9D01 @since(28) @hosts(client) @permission(Control) @category(render) (tune: ChunkTune, ticks: i32) @doc("Pace of meshing and uploads. Shown columns around the player are never held back, so block changes there appear at once. The defaults clear it");
+op ChunkRebuild = 0x9D02 @since(28) @hosts(client) @permission(Control) @category(render) (chunks: list<pair<i32, i32>> @max(256) @doc("chunk coordinates")) @doc("Queue a new mesh for loaded columns in view distance; others are ignored. The old mesh stays until the new one is ready");
+op ActorRatesSet = 0x9D03 @since(28) @hosts(client) @category(render) (rates: list<ActorRate> @max(64), ticks: i32) @doc("Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list");
+op ActorWorkGet = 0x9D04 @since(28) @hosts(client) @category(render) @hot -> ActorWork;
+op MemoryTrim = 0x9D05 @since(28) @hosts(client) @permission(Control) @category(core) (chunkCaches: bool @doc("also drop spare chunk buffers")) @doc("Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable");
