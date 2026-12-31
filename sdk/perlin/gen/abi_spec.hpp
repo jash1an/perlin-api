@@ -704,6 +704,26 @@ namespace perlin::abi {
         ActorRatesSet = 0x9D03,
         ActorWorkGet = 0x9D04,
         MemoryTrim = 0x9D05,
+        ActorSpringSet = 0x9E00,
+        ActorSpringRemove = 0x9E01,
+        ActorSpringClear = 0x9E02,
+        ServerNpcBehaviorSet = 0x9E03,
+        ServerNpcMoveTo = 0x9E04,
+        ServerNpcLookAt = 0x9E05,
+        ServerTriggerSet = 0x9E06,
+        ServerTriggerRemove = 0x9E07,
+        GpuTargetCreate = 0x9E08,
+        GpuTargetDestroy = 0x9E09,
+        GpuTargetCapture = 0x9E0A,
+        ClientHologramSet = 0x9E0B,
+        ClientHologramRemove = 0x9E0C,
+        ClientHologramClear = 0x9E0D,
+        ClientBeamSet = 0x9E0E,
+        ClientBeamRemove = 0x9E0F,
+        ClientBeamClear = 0x9E10,
+        ServerCooldownSet = 0x9E11,
+        ServerCooldownGet = 0x9E12,
+        ServerStatusTextSet = 0x9E13,
     };
 
     enum class Event : uint32_t {
@@ -814,6 +834,8 @@ namespace perlin::abi {
         MediaChanged = 105,
         BeforeHandTick = 110,
         AfterHandTick = 111,
+        TriggerVolumeChanged = 112,
+        CooldownExpired = 113,
         AsyncTask = 116,
         ItemUse = 117,
         ContentActors = 118,
@@ -7806,6 +7828,206 @@ namespace perlin::abi {
         static constexpr std::string_view kName = "MemoryTrim";
         static constexpr std::string_view kCategory = "core";
     };
+    template <> struct OpSpec<Op::ActorSpringSet> {
+        using Request = ActorSpringSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorSpringSet";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorSpringRemove> {
+        using Request = ActorSpringRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorSpringRemove";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ActorSpringClear> {
+        using Request = ActorSpringClearRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ActorSpringClear";
+        static constexpr std::string_view kCategory = "actors";
+    };
+    template <> struct OpSpec<Op::ServerNpcBehaviorSet> {
+        using Request = ServerNpcBehaviorSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::World);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerNpcBehaviorSet";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ServerNpcMoveTo> {
+        using Request = ServerNpcMoveToRequest;
+        using Response = ServerNpcMoveToResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::World);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerNpcMoveTo";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ServerNpcLookAt> {
+        using Request = ServerNpcLookAtRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::World);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerNpcLookAt";
+        static constexpr std::string_view kCategory = "entity";
+    };
+    template <> struct OpSpec<Op::ServerTriggerSet> {
+        using Request = ServerTriggerSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::World);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerTriggerSet";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::ServerTriggerRemove> {
+        using Request = ServerTriggerRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::World);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerTriggerRemove";
+        static constexpr std::string_view kCategory = "world";
+    };
+    template <> struct OpSpec<Op::GpuTargetCreate> {
+        using Request = GpuTargetCreateRequest;
+        using Response = GpuTargetCreateResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuTargetCreate";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::GpuTargetDestroy> {
+        using Request = GpuTargetDestroyRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuTargetDestroy";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::GpuTargetCapture> {
+        using Request = GpuTargetCaptureRequest;
+        using Response = GpuTargetCaptureResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "GpuTargetCapture";
+        static constexpr std::string_view kCategory = "gpu";
+    };
+    template <> struct OpSpec<Op::ClientHologramSet> {
+        using Request = ClientHologramSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientHologramSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientHologramRemove> {
+        using Request = ClientHologramRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientHologramRemove";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientHologramClear> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Control);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientHologramClear";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientBeamSet> {
+        using Request = ClientBeamSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBeamSet";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientBeamRemove> {
+        using Request = ClientBeamRemoveRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBeamRemove";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ClientBeamClear> {
+        using Request = Nothing;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Gpu);
+        static constexpr Hosts kHosts = Hosts::Client;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ClientBeamClear";
+        static constexpr std::string_view kCategory = "render";
+    };
+    template <> struct OpSpec<Op::ServerCooldownSet> {
+        using Request = ServerCooldownSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Players);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerCooldownSet";
+        static constexpr std::string_view kCategory = "players";
+    };
+    template <> struct OpSpec<Op::ServerCooldownGet> {
+        using Request = ServerCooldownGetRequest;
+        using Response = ServerCooldownGetResponse;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Players);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerCooldownGet";
+        static constexpr std::string_view kCategory = "players";
+    };
+    template <> struct OpSpec<Op::ServerStatusTextSet> {
+        using Request = ServerStatusTextSetRequest;
+        using Response = Nothing;
+        static constexpr uint32_t kPermission = static_cast<uint32_t>(Permission::Players);
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr uint32_t kSince = 29;
+        static constexpr bool kHot = false;
+        static constexpr std::string_view kName = "ServerStatusTextSet";
+        static constexpr std::string_view kCategory = "players";
+    };
 
     template <Event E> struct EventSpec;
     template <> struct EventSpec<Event::Load> {
@@ -8771,6 +8993,24 @@ namespace perlin::abi {
         static constexpr uint32_t kSince = 10;
         static constexpr std::string_view kName = "AfterHandTick";
     };
+    template <> struct EventSpec<Event::TriggerVolumeChanged> {
+        using Payload = EventTriggerVolume;
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 29;
+        static constexpr std::string_view kName = "TriggerVolumeChanged";
+    };
+    template <> struct EventSpec<Event::CooldownExpired> {
+        using Payload = EventCooldownExpired;
+        static constexpr Hosts kHosts = Hosts::Server;
+        static constexpr bool kMethod = true;
+        static constexpr bool kCancellable = false;
+        static constexpr bool kHot = false;
+        static constexpr uint32_t kSince = 29;
+        static constexpr std::string_view kName = "CooldownExpired";
+    };
     template <> struct EventSpec<Event::AsyncTask> {
         using Payload = AsyncWork;
         static constexpr Hosts kHosts = Hosts::Client;
@@ -9581,6 +9821,26 @@ namespace perlin::abi {
         case Op::ActorRatesSet: return OpSpec<Op::ActorRatesSet>::kPermission;
         case Op::ActorWorkGet: return OpSpec<Op::ActorWorkGet>::kPermission;
         case Op::MemoryTrim: return OpSpec<Op::MemoryTrim>::kPermission;
+        case Op::ActorSpringSet: return OpSpec<Op::ActorSpringSet>::kPermission;
+        case Op::ActorSpringRemove: return OpSpec<Op::ActorSpringRemove>::kPermission;
+        case Op::ActorSpringClear: return OpSpec<Op::ActorSpringClear>::kPermission;
+        case Op::ServerNpcBehaviorSet: return OpSpec<Op::ServerNpcBehaviorSet>::kPermission;
+        case Op::ServerNpcMoveTo: return OpSpec<Op::ServerNpcMoveTo>::kPermission;
+        case Op::ServerNpcLookAt: return OpSpec<Op::ServerNpcLookAt>::kPermission;
+        case Op::ServerTriggerSet: return OpSpec<Op::ServerTriggerSet>::kPermission;
+        case Op::ServerTriggerRemove: return OpSpec<Op::ServerTriggerRemove>::kPermission;
+        case Op::GpuTargetCreate: return OpSpec<Op::GpuTargetCreate>::kPermission;
+        case Op::GpuTargetDestroy: return OpSpec<Op::GpuTargetDestroy>::kPermission;
+        case Op::GpuTargetCapture: return OpSpec<Op::GpuTargetCapture>::kPermission;
+        case Op::ClientHologramSet: return OpSpec<Op::ClientHologramSet>::kPermission;
+        case Op::ClientHologramRemove: return OpSpec<Op::ClientHologramRemove>::kPermission;
+        case Op::ClientHologramClear: return OpSpec<Op::ClientHologramClear>::kPermission;
+        case Op::ClientBeamSet: return OpSpec<Op::ClientBeamSet>::kPermission;
+        case Op::ClientBeamRemove: return OpSpec<Op::ClientBeamRemove>::kPermission;
+        case Op::ClientBeamClear: return OpSpec<Op::ClientBeamClear>::kPermission;
+        case Op::ServerCooldownSet: return OpSpec<Op::ServerCooldownSet>::kPermission;
+        case Op::ServerCooldownGet: return OpSpec<Op::ServerCooldownGet>::kPermission;
+        case Op::ServerStatusTextSet: return OpSpec<Op::ServerStatusTextSet>::kPermission;
         }
         return 0;
     }
@@ -10284,6 +10544,26 @@ namespace perlin::abi {
         case Op::ActorRatesSet: return Hosts::Client;
         case Op::ActorWorkGet: return Hosts::Client;
         case Op::MemoryTrim: return Hosts::Client;
+        case Op::ActorSpringSet: return Hosts::Client;
+        case Op::ActorSpringRemove: return Hosts::Client;
+        case Op::ActorSpringClear: return Hosts::Client;
+        case Op::ServerNpcBehaviorSet: return Hosts::Server;
+        case Op::ServerNpcMoveTo: return Hosts::Server;
+        case Op::ServerNpcLookAt: return Hosts::Server;
+        case Op::ServerTriggerSet: return Hosts::Server;
+        case Op::ServerTriggerRemove: return Hosts::Server;
+        case Op::GpuTargetCreate: return Hosts::Client;
+        case Op::GpuTargetDestroy: return Hosts::Client;
+        case Op::GpuTargetCapture: return Hosts::Client;
+        case Op::ClientHologramSet: return Hosts::Client;
+        case Op::ClientHologramRemove: return Hosts::Client;
+        case Op::ClientHologramClear: return Hosts::Client;
+        case Op::ClientBeamSet: return Hosts::Client;
+        case Op::ClientBeamRemove: return Hosts::Client;
+        case Op::ClientBeamClear: return Hosts::Client;
+        case Op::ServerCooldownSet: return Hosts::Server;
+        case Op::ServerCooldownGet: return Hosts::Server;
+        case Op::ServerStatusTextSet: return Hosts::Server;
         }
         return Hosts::Both;
     }
@@ -10397,6 +10677,8 @@ namespace perlin::abi {
         case Event::MediaChanged: return Hosts::Client;
         case Event::BeforeHandTick: return Hosts::Client;
         case Event::AfterHandTick: return Hosts::Client;
+        case Event::TriggerVolumeChanged: return Hosts::Server;
+        case Event::CooldownExpired: return Hosts::Server;
         case Event::AsyncTask: return Hosts::Client;
         case Event::ItemUse: return Hosts::Server;
         case Event::ContentActors: return Hosts::Server;
@@ -11112,6 +11394,26 @@ namespace perlin::abi {
         case Op::ActorRatesSet: return "ActorRatesSet";
         case Op::ActorWorkGet: return "ActorWorkGet";
         case Op::MemoryTrim: return "MemoryTrim";
+        case Op::ActorSpringSet: return "ActorSpringSet";
+        case Op::ActorSpringRemove: return "ActorSpringRemove";
+        case Op::ActorSpringClear: return "ActorSpringClear";
+        case Op::ServerNpcBehaviorSet: return "ServerNpcBehaviorSet";
+        case Op::ServerNpcMoveTo: return "ServerNpcMoveTo";
+        case Op::ServerNpcLookAt: return "ServerNpcLookAt";
+        case Op::ServerTriggerSet: return "ServerTriggerSet";
+        case Op::ServerTriggerRemove: return "ServerTriggerRemove";
+        case Op::GpuTargetCreate: return "GpuTargetCreate";
+        case Op::GpuTargetDestroy: return "GpuTargetDestroy";
+        case Op::GpuTargetCapture: return "GpuTargetCapture";
+        case Op::ClientHologramSet: return "ClientHologramSet";
+        case Op::ClientHologramRemove: return "ClientHologramRemove";
+        case Op::ClientHologramClear: return "ClientHologramClear";
+        case Op::ClientBeamSet: return "ClientBeamSet";
+        case Op::ClientBeamRemove: return "ClientBeamRemove";
+        case Op::ClientBeamClear: return "ClientBeamClear";
+        case Op::ServerCooldownSet: return "ServerCooldownSet";
+        case Op::ServerCooldownGet: return "ServerCooldownGet";
+        case Op::ServerStatusTextSet: return "ServerStatusTextSet";
         }
         return "?";
     }
@@ -11225,6 +11527,8 @@ namespace perlin::abi {
         case Event::MediaChanged: return "MediaChanged";
         case Event::BeforeHandTick: return "BeforeHandTick";
         case Event::AfterHandTick: return "AfterHandTick";
+        case Event::TriggerVolumeChanged: return "TriggerVolumeChanged";
+        case Event::CooldownExpired: return "CooldownExpired";
         case Event::AsyncTask: return "AsyncTask";
         case Event::ItemUse: return "ItemUse";
         case Event::ContentActors: return "ContentActors";
@@ -11350,6 +11654,8 @@ namespace perlin::abi {
         case Event::MediaChanged: return "media_changed";
         case Event::BeforeHandTick: return "before_hand_tick";
         case Event::AfterHandTick: return "after_hand_tick";
+        case Event::TriggerVolumeChanged: return "trigger_volume_changed";
+        case Event::CooldownExpired: return "cooldown_expired";
         case Event::AsyncTask: return "async_task";
         case Event::ItemUse: return "item_use";
         case Event::ContentActors: return "content_actors";
@@ -12065,6 +12371,26 @@ namespace perlin::abi {
         case Op::ActorRatesSet: return "actor_rates_set";
         case Op::ActorWorkGet: return "actor_work_get";
         case Op::MemoryTrim: return "memory_trim";
+        case Op::ActorSpringSet: return "actor_spring_set";
+        case Op::ActorSpringRemove: return "actor_spring_remove";
+        case Op::ActorSpringClear: return "actor_spring_clear";
+        case Op::ServerNpcBehaviorSet: return "server_npc_behavior_set";
+        case Op::ServerNpcMoveTo: return "server_npc_move_to";
+        case Op::ServerNpcLookAt: return "server_npc_look_at";
+        case Op::ServerTriggerSet: return "server_trigger_set";
+        case Op::ServerTriggerRemove: return "server_trigger_remove";
+        case Op::GpuTargetCreate: return "gpu_target_create";
+        case Op::GpuTargetDestroy: return "gpu_target_destroy";
+        case Op::GpuTargetCapture: return "gpu_target_capture";
+        case Op::ClientHologramSet: return "client_hologram_set";
+        case Op::ClientHologramRemove: return "client_hologram_remove";
+        case Op::ClientHologramClear: return "client_hologram_clear";
+        case Op::ClientBeamSet: return "client_beam_set";
+        case Op::ClientBeamRemove: return "client_beam_remove";
+        case Op::ClientBeamClear: return "client_beam_clear";
+        case Op::ServerCooldownSet: return "server_cooldown_set";
+        case Op::ServerCooldownGet: return "server_cooldown_get";
+        case Op::ServerStatusTextSet: return "server_status_text_set";
         }
         return {};
     }
@@ -12178,6 +12504,8 @@ namespace perlin::abi {
         case Event::MediaChanged: return false;
         case Event::BeforeHandTick: return false;
         case Event::AfterHandTick: return false;
+        case Event::TriggerVolumeChanged: return false;
+        case Event::CooldownExpired: return false;
         case Event::AsyncTask: return false;
         case Event::ItemUse: return true;
         case Event::ContentActors: return false;
@@ -12194,7 +12522,7 @@ namespace perlin::abi {
         return false;
     }
 
-    inline constexpr std::array<Op, 697> kAllOps = {
+    inline constexpr std::array<Op, 717> kAllOps = {
         Op::Log,
         Op::Meta,
         Op::Clock,
@@ -12892,8 +13220,28 @@ namespace perlin::abi {
         Op::ActorRatesSet,
         Op::ActorWorkGet,
         Op::MemoryTrim,
+        Op::ActorSpringSet,
+        Op::ActorSpringRemove,
+        Op::ActorSpringClear,
+        Op::ServerNpcBehaviorSet,
+        Op::ServerNpcMoveTo,
+        Op::ServerNpcLookAt,
+        Op::ServerTriggerSet,
+        Op::ServerTriggerRemove,
+        Op::GpuTargetCreate,
+        Op::GpuTargetDestroy,
+        Op::GpuTargetCapture,
+        Op::ClientHologramSet,
+        Op::ClientHologramRemove,
+        Op::ClientHologramClear,
+        Op::ClientBeamSet,
+        Op::ClientBeamRemove,
+        Op::ClientBeamClear,
+        Op::ServerCooldownSet,
+        Op::ServerCooldownGet,
+        Op::ServerStatusTextSet,
     };
-    inline constexpr std::array<Event, 119> kAllEvents = {
+    inline constexpr std::array<Event, 121> kAllEvents = {
         Event::Load,
         Event::Unload,
         Event::Tick,
@@ -13001,6 +13349,8 @@ namespace perlin::abi {
         Event::MediaChanged,
         Event::BeforeHandTick,
         Event::AfterHandTick,
+        Event::TriggerVolumeChanged,
+        Event::CooldownExpired,
         Event::AsyncTask,
         Event::ItemUse,
         Event::ContentActors,

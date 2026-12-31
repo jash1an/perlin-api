@@ -1,4 +1,4 @@
-# Perlin mod API reference (schema v28)
+# Perlin mod API reference (schema v29)
 
 Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this file.
 
@@ -723,6 +723,26 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 0x9D03 | ActorRatesSet | `perlin_actor_rates_set` | [ActorRatesSetRequest](#actorratessetrequest) | - | client | - | Build the poses of actors less often. They still move smoothly. The lowest matching rate counts, the local player is left alone. Replaces the previous list `@since(28)` `@category(render)` |
 | 0x9D04 | ActorWorkGet | `perlin_actor_work_get` | - | [ActorWork](#actorwork) | client | - | `@since(28)` `@category(render)` `@hot` |
 | 0x9D05 | MemoryTrim | `perlin_memory_trim` | [MemoryTrimRequest](#memorytrimrequest) | - | client | Control | Return free memory to the system. Takes some milliseconds, so use it on a loading screen. At most once in 10 seconds, else Unavailable `@since(28)` `@category(core)` |
+| 0x9E00 | ActorSpringSet | `perlin_actor_spring_set` | [ActorSpringSetRequest](#actorspringsetrequest) | - | client | Control | Create or update a secondary-motion spring attachment on an actor bone `@since(29)` `@category(actors)` |
+| 0x9E01 | ActorSpringRemove | `perlin_actor_spring_remove` | [ActorSpringRemoveRequest](#actorspringremoverequest) | - | client | Control | Remove a spring attachment by id `@since(29)` `@category(actors)` |
+| 0x9E02 | ActorSpringClear | `perlin_actor_spring_clear` | [ActorSpringClearRequest](#actorspringclearrequest) | - | client | Control | Clear all spring attachments on an actor `@since(29)` `@category(actors)` |
+| 0x9E03 | ServerNpcBehaviorSet | `perlin_server_npc_behavior_set` | [ServerNpcBehaviorSetRequest](#servernpcbehaviorsetrequest) | - | server | World | Configure high-level AI behavior parameters on a server entity `@since(29)` `@category(entity)` |
+| 0x9E04 | ServerNpcMoveTo | `perlin_server_npc_move_to` | [ServerNpcMoveToRequest](#servernpcmovetorequest) | [ServerNpcMoveToResponse](#servernpcmovetoresponse) | server | World | Pathfind a server NPC toward a target world position `@since(29)` `@category(entity)` |
+| 0x9E05 | ServerNpcLookAt | `perlin_server_npc_look_at` | [ServerNpcLookAtRequest](#servernpclookatrequest) | - | server | World | Rotate a server NPC to look at a world position `@since(29)` `@category(entity)` |
+| 0x9E06 | ServerTriggerSet | `perlin_server_trigger_set` | [ServerTriggerSetRequest](#servertriggersetrequest) | - | server | World | Create or update a server-side trigger volume `@since(29)` `@category(world)` |
+| 0x9E07 | ServerTriggerRemove | `perlin_server_trigger_remove` | [ServerTriggerRemoveRequest](#servertriggerremoverequest) | - | server | World | Remove a trigger volume by id `@since(29)` `@category(world)` |
+| 0x9E08 | GpuTargetCreate | `perlin_gpu_target_create` | [GpuTargetCreateRequest](#gputargetcreaterequest) | [GpuTargetCreateResponse](#gputargetcreateresponse) | client | Gpu | Create an offscreen GPU render target `@since(29)` `@category(gpu)` |
+| 0x9E09 | GpuTargetDestroy | `perlin_gpu_target_destroy` | [GpuTargetDestroyRequest](#gputargetdestroyrequest) | - | client | Gpu | Destroy an offscreen GPU render target `@since(29)` `@category(gpu)` |
+| 0x9E0A | GpuTargetCapture | `perlin_gpu_target_capture` | [GpuTargetCaptureRequest](#gputargetcapturerequest) | [GpuTargetCaptureResponse](#gputargetcaptureresponse) | client | Gpu | Capture pixels from an offscreen GPU render target `@since(29)` `@category(gpu)` |
+| 0x9E0B | ClientHologramSet | `perlin_client_hologram_set` | [ClientHologramSetRequest](#clienthologramsetrequest) | - | client | Control | Create or update a floating world-space hologram `@since(29)` `@category(render)` |
+| 0x9E0C | ClientHologramRemove | `perlin_client_hologram_remove` | [ClientHologramRemoveRequest](#clienthologramremoverequest) | - | client | Control | Remove a world-space hologram by id `@since(29)` `@category(render)` |
+| 0x9E0D | ClientHologramClear | `perlin_client_hologram_clear` | - | - | client | Control | Clear all plugin-owned world-space holograms `@since(29)` `@category(render)` |
+| 0x9E0E | ClientBeamSet | `perlin_client_beam_set` | [ClientBeamSetRequest](#clientbeamsetrequest) | - | client | Gpu | Create or update a procedural 3D beam or sagging rope ribbon `@since(29)` `@category(render)` |
+| 0x9E0F | ClientBeamRemove | `perlin_client_beam_remove` | [ClientBeamRemoveRequest](#clientbeamremoverequest) | - | client | Gpu | Remove a 3D beam by id `@since(29)` `@category(render)` |
+| 0x9E10 | ClientBeamClear | `perlin_client_beam_clear` | - | - | client | Gpu | Clear all plugin-owned 3D beams `@since(29)` `@category(render)` |
+| 0x9E11 | ServerCooldownSet | `perlin_server_cooldown_set` | [ServerCooldownSetRequest](#servercooldownsetrequest) | - | server | Players | Set a named per-player cooldown timer `@since(29)` `@category(players)` |
+| 0x9E12 | ServerCooldownGet | `perlin_server_cooldown_get` | [ServerCooldownGetRequest](#servercooldowngetrequest) | [ServerCooldownGetResponse](#servercooldowngetresponse) | server | Players | Query remaining milliseconds on a named per-player cooldown `@since(29)` `@category(players)` |
+| 0x9E13 | ServerStatusTextSet | `perlin_server_status_text_set` | [ServerStatusTextSetRequest](#serverstatustextsetrequest) | - | server | Players | Display a named status text slot for a player `@since(29)` `@category(players)` |
 
 ## Events
 
@@ -835,6 +855,8 @@ Generated from `api/*.papi` by `codegen/generate.py`. Edit the schema, not this 
 | 105 | MediaChanged | [MediaState](#mediastate) | client | Only for plugins with Control `@since(26)` `@category(audio)` |
 | 110 | BeforeHandTick | [EventTick](#eventtick) | client | Before local hand simulation reads the view model settings. `@since(10)` `@category(render)` `@hot` |
 | 111 | AfterHandTick | [EventTick](#eventtick) | client | After hand simulation. HandState now reports the latest pose. `@since(10)` `@category(render)` `@hot` |
+| 112 | TriggerVolumeChanged | [EventTriggerVolume](#eventtriggervolume) | server | `@since(29)` `@category(world)` |
+| 113 | CooldownExpired | [EventCooldownExpired](#eventcooldownexpired) | server | `@since(29)` `@category(players)` |
 | 116 | AsyncTask | [AsyncWork](#asyncwork) | client | Deferred guest work on the plugin worker, serialized with other callbacks. Same host restrictions as asynchronous Frame. `@since(10)` `@category(mods)` |
 | 117 | ItemUse | [EventItemUse](#eventitemuse) | server | Validated item use in air or on a block before the default behavior `@since(10)` `@category(content)` `@cancellable` |
 | 118 | ContentActors | [EventContentActors](#eventcontentactors) | server | Snapshots of living mod actors every four ticks, dispatched in batches of at most 128. Use actor traits and navigation to implement behavior `@since(10)` `@category(entity)` |
@@ -10293,6 +10315,273 @@ Of the last frame
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | chunkCaches | `bool` |  | also drop spare chunk buffers |
+
+### SpringAttachment
+
+Secondary-motion spring attachment anchored to an actor bone
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| actor | `u64` |  |  |
+| bone | `string` |  |  |
+| meshId | `string` |  |  |
+| stiffness | `f32` |  |  |
+| damping | `f32` |  |  |
+| gravityScale | `f32` |  |  |
+| maxAngleDeg | `f32` |  |  |
+| offsetX | `f32` |  |  |
+| offsetY | `f32` |  |  |
+| offsetZ | `f32` |  |  |
+
+### NpcBehavior
+
+High-level AI behavior parameters for a server NPC entity
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entity | `u64` |  |  |
+| moveSpeed | `f32` |  |  |
+| followRadius | `f32` |  |  |
+| attackRadius | `f32` |  |  |
+| targetEntity | `u64` |  |  |
+| wanderRadius | `f32` |  |  |
+| passive | `bool` |  |  |
+
+### TriggerVolume
+
+Server-side axis-aligned trigger volume for quests, portals, and zones
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| dimension | [Dimension](#dimension) |  |  |
+| x1 | `f64` |  |  |
+| y1 | `f64` |  |  |
+| z1 | `f64` |  |  |
+| x2 | `f64` |  |  |
+| y2 | `f64` |  |  |
+| z2 | `f64` |  |  |
+| playersOnly | `bool` |  |  |
+| tag | `string` |  |  |
+
+### EventTriggerVolume
+
+Raised when an entity enters or exits a TriggerVolume
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| tag | `string` |  |  |
+| entity | `u64` |  |  |
+| entered | `bool` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+
+### OffscreenTarget
+
+Offscreen GPU render target descriptor
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| width | `u32` |  |  |
+| height | `u32` |  |  |
+| format | `u32` |  |  |
+| withDepth | `bool` |  |  |
+
+### WorldHologram
+
+Floating world-space text hologram or billboard
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+| text | `string` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| scale | `f32` |  |  |
+| color | `u32` |  |  |
+| backgroundColor | `u32` |  |  |
+| billboard | `bool` |  |  |
+| shadow | `bool` |  |  |
+| maxDistance | `f32` |  |  |
+
+### WorldBeam
+
+Procedural 3D beam, laser, or sagging rope ribbon between two world points
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+| x1 | `f64` |  |  |
+| y1 | `f64` |  |  |
+| z1 | `f64` |  |  |
+| x2 | `f64` |  |  |
+| y2 | `f64` |  |  |
+| z2 | `f64` |  |  |
+| width | `f32` |  |  |
+| color | `u32` |  |  |
+| emissive | `f32` |  |  |
+| segments | `u32` |  |  |
+| sag | `f32` |  |  |
+| lifetimeMs | `u32` |  |  |
+
+### EventCooldownExpired
+
+Raised when a server plugin cooldown finishes
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| player | `u64` |  |  |
+| key | `string` |  |  |
+
+### ActorSpringSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| spring | [SpringAttachment](#springattachment) |  |  |
+
+### ActorSpringRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+
+### ActorSpringClearRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| actor | `u64` |  |  |
+
+### ServerNpcBehaviorSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| behavior | [NpcBehavior](#npcbehavior) |  |  |
+
+### ServerNpcMoveToRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entity | `u64` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+| speed | `f32` |  |  |
+
+### ServerNpcMoveToResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| accepted | `bool` |  |  |
+
+### ServerNpcLookAtRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| entity | `u64` |  |  |
+| x | `f64` |  |  |
+| y | `f64` |  |  |
+| z | `f64` |  |  |
+
+### ServerTriggerSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| volume | [TriggerVolume](#triggervolume) |  |  |
+
+### ServerTriggerRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### GpuTargetCreateRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| target | [OffscreenTarget](#offscreentarget) |  |  |
+
+### GpuTargetCreateResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| handle | `u64` |  |  |
+
+### GpuTargetDestroyRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| handle | `u64` |  |  |
+
+### GpuTargetCaptureRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| handle | `u64` |  |  |
+
+### GpuTargetCaptureResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| pixels | `bytes` |  |  |
+
+### ClientHologramSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| hologram | [WorldHologram](#worldhologram) |  |  |
+
+### ClientHologramRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `string` |  |  |
+
+### ClientBeamSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| beam | [WorldBeam](#worldbeam) |  |  |
+
+### ClientBeamRemoveRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| id | `u64` |  |  |
+
+### ServerCooldownSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| player | `u64` |  |  |
+| key | `string` |  |  |
+| durationMs | `u32` |  |  |
+
+### ServerCooldownGetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| player | `u64` |  |  |
+| key | `string` |  |  |
+
+### ServerCooldownGetResponse
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| remainingMs | `u32` |  |  |
+
+### ServerStatusTextSetRequest
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| player | `u64` |  |  |
+| slot | `string` |  |  |
+| text | `string` |  |  |
+| durationMs | `u32` |  |  |
 
 ### TimerSpec
 

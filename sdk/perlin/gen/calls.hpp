@@ -2093,4 +2093,64 @@ namespace perlin::api {
     inline ::perlin::Result<void> memory_trim(bool chunkCaches) {
         return ::perlin::call<::perlin::abi::Op::MemoryTrim>(::perlin::abi::MemoryTrimRequest{chunkCaches});
     }
+    inline ::perlin::Result<void> actor_spring_set(::perlin::abi::SpringAttachment spring) {
+        return ::perlin::call<::perlin::abi::Op::ActorSpringSet>(::perlin::abi::ActorSpringSetRequest{std::move(spring)});
+    }
+    inline ::perlin::Result<void> actor_spring_remove(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::ActorSpringRemove>(::perlin::abi::ActorSpringRemoveRequest{id});
+    }
+    inline ::perlin::Result<void> actor_spring_clear(uint64_t actor) {
+        return ::perlin::call<::perlin::abi::Op::ActorSpringClear>(::perlin::abi::ActorSpringClearRequest{actor});
+    }
+    inline ::perlin::Result<void> server_npc_behavior_set(::perlin::abi::NpcBehavior behavior) {
+        return ::perlin::call<::perlin::abi::Op::ServerNpcBehaviorSet>(::perlin::abi::ServerNpcBehaviorSetRequest{std::move(behavior)});
+    }
+    inline ::perlin::Result<::perlin::abi::ServerNpcMoveToResponse> server_npc_move_to(uint64_t entity, double x, double y, double z, float speed) {
+        return ::perlin::call<::perlin::abi::Op::ServerNpcMoveTo>(::perlin::abi::ServerNpcMoveToRequest{entity, x, y, z, speed});
+    }
+    inline ::perlin::Result<void> server_npc_look_at(uint64_t entity, double x, double y, double z) {
+        return ::perlin::call<::perlin::abi::Op::ServerNpcLookAt>(::perlin::abi::ServerNpcLookAtRequest{entity, x, y, z});
+    }
+    inline ::perlin::Result<void> server_trigger_set(::perlin::abi::TriggerVolume volume) {
+        return ::perlin::call<::perlin::abi::Op::ServerTriggerSet>(::perlin::abi::ServerTriggerSetRequest{std::move(volume)});
+    }
+    inline ::perlin::Result<void> server_trigger_remove(std::string id) {
+        return ::perlin::call<::perlin::abi::Op::ServerTriggerRemove>(::perlin::abi::ServerTriggerRemoveRequest{std::move(id)});
+    }
+    inline ::perlin::Result<::perlin::abi::GpuTargetCreateResponse> gpu_target_create(::perlin::abi::OffscreenTarget target) {
+        return ::perlin::call<::perlin::abi::Op::GpuTargetCreate>(::perlin::abi::GpuTargetCreateRequest{std::move(target)});
+    }
+    inline ::perlin::Result<void> gpu_target_destroy(uint64_t handle) {
+        return ::perlin::call<::perlin::abi::Op::GpuTargetDestroy>(::perlin::abi::GpuTargetDestroyRequest{handle});
+    }
+    inline ::perlin::Result<::perlin::abi::GpuTargetCaptureResponse> gpu_target_capture(uint64_t handle) {
+        return ::perlin::call<::perlin::abi::Op::GpuTargetCapture>(::perlin::abi::GpuTargetCaptureRequest{handle});
+    }
+    inline ::perlin::Result<void> client_hologram_set(::perlin::abi::WorldHologram hologram) {
+        return ::perlin::call<::perlin::abi::Op::ClientHologramSet>(::perlin::abi::ClientHologramSetRequest{std::move(hologram)});
+    }
+    inline ::perlin::Result<void> client_hologram_remove(std::string id) {
+        return ::perlin::call<::perlin::abi::Op::ClientHologramRemove>(::perlin::abi::ClientHologramRemoveRequest{std::move(id)});
+    }
+    inline ::perlin::Result<void> client_hologram_clear() {
+        return ::perlin::call<::perlin::abi::Op::ClientHologramClear>();
+    }
+    inline ::perlin::Result<void> client_beam_set(::perlin::abi::WorldBeam beam) {
+        return ::perlin::call<::perlin::abi::Op::ClientBeamSet>(::perlin::abi::ClientBeamSetRequest{std::move(beam)});
+    }
+    inline ::perlin::Result<void> client_beam_remove(uint64_t id) {
+        return ::perlin::call<::perlin::abi::Op::ClientBeamRemove>(::perlin::abi::ClientBeamRemoveRequest{id});
+    }
+    inline ::perlin::Result<void> client_beam_clear() {
+        return ::perlin::call<::perlin::abi::Op::ClientBeamClear>();
+    }
+    inline ::perlin::Result<void> server_cooldown_set(uint64_t player, std::string key, uint32_t durationMs) {
+        return ::perlin::call<::perlin::abi::Op::ServerCooldownSet>(::perlin::abi::ServerCooldownSetRequest{player, std::move(key), durationMs});
+    }
+    inline ::perlin::Result<::perlin::abi::ServerCooldownGetResponse> server_cooldown_get(uint64_t player, std::string key) {
+        return ::perlin::call<::perlin::abi::Op::ServerCooldownGet>(::perlin::abi::ServerCooldownGetRequest{player, std::move(key)});
+    }
+    inline ::perlin::Result<void> server_status_text_set(uint64_t player, std::string slot, std::string text, uint32_t durationMs) {
+        return ::perlin::call<::perlin::abi::Op::ServerStatusTextSet>(::perlin::abi::ServerStatusTextSetRequest{player, std::move(slot), std::move(text), durationMs});
+    }
 }

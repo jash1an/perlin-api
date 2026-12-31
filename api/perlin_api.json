@@ -1,6 +1,6 @@
 {
  "api": "perlin",
- "version": 28,
+ "version": 29,
  "tags": [
   {
    "name": "doc",
@@ -174,8 +174,8 @@
    "type": "u32",
    "value": {
     "kind": "int",
-    "value": 28,
-    "text": "28"
+    "value": 29,
+    "text": "29"
    },
    "tags": [
     {
@@ -45851,6 +45851,926 @@
    ]
   },
   {
+   "name": "SpringAttachment",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Secondary-motion spring attachment anchored to an actor bone"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "bone",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "meshId",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "stiffness",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "damping",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "gravityScale",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxAngleDeg",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offsetX",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offsetY",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "offsetZ",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "NpcBehavior",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "High-level AI behavior parameters for a server NPC entity"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "entity",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "moveSpeed",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "followRadius",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "attackRadius",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "targetEntity",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "wanderRadius",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "passive",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "TriggerVolume",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Server-side axis-aligned trigger volume for quests, portals, and zones"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "dimension",
+     "type": "Dimension",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "playersOnly",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "tag",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "EventTriggerVolume",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised when an entity enters or exits a TriggerVolume"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "tag",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "entity",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "entered",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "OffscreenTarget",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Offscreen GPU render target descriptor"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "height",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "format",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "withDepth",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WorldHologram",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Floating world-space text hologram or billboard"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "scale",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "backgroundColor",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "billboard",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "shadow",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "maxDistance",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "WorldBeam",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Procedural 3D beam, laser, or sagging rope ribbon between two world points"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z1",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z2",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "width",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "color",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "emissive",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "segments",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "sag",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "lifetimeMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "EventCooldownExpired",
+   "synthetic": false,
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Raised when a server plugin cooldown finishes"
+     ]
+    }
+   ],
+   "fields": [
+    {
+     "name": "player",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorSpringSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "spring",
+     "type": "SpringAttachment",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorSpringRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ActorSpringClearRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "actor",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcBehaviorSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "behavior",
+     "type": "NpcBehavior",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcMoveToRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entity",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "speed",
+     "type": "f32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcMoveToResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "accepted",
+     "type": "bool",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcLookAtRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "entity",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "x",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "y",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "z",
+     "type": "f64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerTriggerSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "volume",
+     "type": "TriggerVolume",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerTriggerRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCreateRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "target",
+     "type": "OffscreenTarget",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCreateResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "handle",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetDestroyRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "handle",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCaptureRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "handle",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCaptureResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "pixels",
+     "type": "bytes",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientHologramSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "hologram",
+     "type": "WorldHologram",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientHologramRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBeamSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "beam",
+     "type": "WorldBeam",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ClientBeamRemoveRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "id",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerCooldownSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "player",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "durationMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerCooldownGetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "player",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "key",
+     "type": "string",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerCooldownGetResponse",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "remainingMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "ServerStatusTextSetRequest",
+   "synthetic": true,
+   "tags": [],
+   "fields": [
+    {
+     "name": "player",
+     "type": "u64",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "slot",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": null,
+     "tags": []
+    },
+    {
+     "name": "durationMs",
+     "type": "u32",
+     "default": null,
+     "tags": []
+    }
+   ]
+  },
+  {
    "name": "TimerSpec",
    "synthetic": false,
    "tags": [
@@ -70338,6 +71258,886 @@
      ]
     }
    ]
+  },
+  {
+   "name": "ActorSpringSet",
+   "id": 40448,
+   "request": "ActorSpringSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create or update a secondary-motion spring attachment on an actor bone"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorSpringRemove",
+   "id": 40449,
+   "request": "ActorSpringRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a spring attachment by id"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ActorSpringClear",
+   "id": 40450,
+   "request": "ActorSpringClearRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "actors"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Clear all spring attachments on an actor"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcBehaviorSet",
+   "id": 40451,
+   "request": "ServerNpcBehaviorSetRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "World"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "World"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Configure high-level AI behavior parameters on a server entity"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcMoveTo",
+   "id": 40452,
+   "request": "ServerNpcMoveToRequest",
+   "response": "ServerNpcMoveToResponse",
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "World"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "World"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Pathfind a server NPC toward a target world position"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerNpcLookAt",
+   "id": 40453,
+   "request": "ServerNpcLookAtRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "World"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "World"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "entity"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Rotate a server NPC to look at a world position"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerTriggerSet",
+   "id": 40454,
+   "request": "ServerTriggerSetRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "World"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "World"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create or update a server-side trigger volume"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerTriggerRemove",
+   "id": 40455,
+   "request": "ServerTriggerRemoveRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "World"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "World"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a trigger volume by id"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCreate",
+   "id": 40456,
+   "request": "GpuTargetCreateRequest",
+   "response": "GpuTargetCreateResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create an offscreen GPU render target"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetDestroy",
+   "id": 40457,
+   "request": "GpuTargetDestroyRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Destroy an offscreen GPU render target"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GpuTargetCapture",
+   "id": 40458,
+   "request": "GpuTargetCaptureRequest",
+   "response": "GpuTargetCaptureResponse",
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "gpu"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Capture pixels from an offscreen GPU render target"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHologramSet",
+   "id": 40459,
+   "request": "ClientHologramSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create or update a floating world-space hologram"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHologramRemove",
+   "id": 40460,
+   "request": "ClientHologramRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a world-space hologram by id"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientHologramClear",
+   "id": 40461,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Control"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Control"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Clear all plugin-owned world-space holograms"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBeamSet",
+   "id": 40462,
+   "request": "ClientBeamSetRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Create or update a procedural 3D beam or sagging rope ribbon"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBeamRemove",
+   "id": 40463,
+   "request": "ClientBeamRemoveRequest",
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Remove a 3D beam by id"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ClientBeamClear",
+   "id": 40464,
+   "request": null,
+   "response": null,
+   "hosts": [
+    "client"
+   ],
+   "permissions": [
+    "Gpu"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "client"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Gpu"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "render"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Clear all plugin-owned 3D beams"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerCooldownSet",
+   "id": 40465,
+   "request": "ServerCooldownSetRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "Players"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Players"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Set a named per-player cooldown timer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerCooldownGet",
+   "id": 40466,
+   "request": "ServerCooldownGetRequest",
+   "response": "ServerCooldownGetResponse",
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "Players"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Players"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Query remaining milliseconds on a named per-player cooldown"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ServerStatusTextSet",
+   "id": 40467,
+   "request": "ServerStatusTextSetRequest",
+   "response": null,
+   "hosts": [
+    "server"
+   ],
+   "permissions": [
+    "Players"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "permission",
+     "args": [
+      "Players"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "players"
+     ]
+    },
+    {
+     "name": "doc",
+     "args": [
+      "Display a named status text slot for a player"
+     ]
+    }
+   ]
   }
  ],
  "events": [
@@ -72775,6 +74575,62 @@
      "name": "doc",
      "args": [
       "After hand simulation. HandState now reports the latest pose."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TriggerVolumeChanged",
+   "id": 112,
+   "payload": "EventTriggerVolume",
+   "hosts": [
+    "server"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CooldownExpired",
+   "id": 113,
+   "payload": "EventCooldownExpired",
+   "hosts": [
+    "server"
+   ],
+   "tags": [
+    {
+     "name": "since",
+     "args": [
+      29
+     ]
+    },
+    {
+     "name": "hosts",
+     "args": [
+      "server"
+     ]
+    },
+    {
+     "name": "category",
+     "args": [
+      "players"
      ]
     }
    ]

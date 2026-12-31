@@ -413,6 +413,14 @@ template <class T> void wire_events(T& self, Context& ctx) {
         ctx.on<event::AfterHandTick>([&self](const typename event::AfterHandTick::Payload& p) { return self.onAfterHandTick(p); });
     else if constexpr (requires(T& t) { t.onAfterHandTick(); })
         ctx.on<event::AfterHandTick>([&self]() { return self.onAfterHandTick(); });
+    if constexpr (requires(T& t, const typename event::TriggerVolumeChanged::Payload& p) { t.onTriggerVolumeChanged(p); })
+        ctx.on<event::TriggerVolumeChanged>([&self](const typename event::TriggerVolumeChanged::Payload& p) { return self.onTriggerVolumeChanged(p); });
+    else if constexpr (requires(T& t) { t.onTriggerVolumeChanged(); })
+        ctx.on<event::TriggerVolumeChanged>([&self]() { return self.onTriggerVolumeChanged(); });
+    if constexpr (requires(T& t, const typename event::CooldownExpired::Payload& p) { t.onCooldownExpired(p); })
+        ctx.on<event::CooldownExpired>([&self](const typename event::CooldownExpired::Payload& p) { return self.onCooldownExpired(p); });
+    else if constexpr (requires(T& t) { t.onCooldownExpired(); })
+        ctx.on<event::CooldownExpired>([&self]() { return self.onCooldownExpired(); });
     if constexpr (requires(T& t, const typename event::AsyncTask::Payload& p) { t.onAsyncTask(p); })
         ctx.on<event::AsyncTask>([&self](const typename event::AsyncTask::Payload& p) { return self.onAsyncTask(p); });
     else if constexpr (requires(T& t) { t.onAsyncTask(); })

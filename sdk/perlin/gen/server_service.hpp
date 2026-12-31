@@ -143,6 +143,14 @@ namespace perlin::abi::host {
         virtual Result<ServerVolumeCopyResponse> OpServerVolumeCopy(Ctx&, const ServerVolumeCopyRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ServerVolumePasteResponse> OpServerVolumePaste(Ctx&, const ServerVolumePasteRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ServerVolumeUndoResponse> OpServerVolumeUndo(Ctx&, const ServerVolumeUndoRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerNpcBehaviorSet(Ctx&, const ServerNpcBehaviorSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ServerNpcMoveToResponse> OpServerNpcMoveTo(Ctx&, const ServerNpcMoveToRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerNpcLookAt(Ctx&, const ServerNpcLookAtRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerTriggerSet(Ctx&, const ServerTriggerSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerTriggerRemove(Ctx&, const ServerTriggerRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerCooldownSet(Ctx&, const ServerCooldownSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<ServerCooldownGetResponse> OpServerCooldownGet(Ctx&, const ServerCooldownGetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpServerStatusTextSet(Ctx&, const ServerStatusTextSetRequest&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -282,6 +290,14 @@ namespace perlin::abi::host {
             table.template Handle<Op::ServerVolumeCopy>([this](Ctx& c, const ServerVolumeCopyRequest& r) { return OpServerVolumeCopy(c, r); });
             table.template Handle<Op::ServerVolumePaste>([this](Ctx& c, const ServerVolumePasteRequest& r) { return OpServerVolumePaste(c, r); });
             table.template Handle<Op::ServerVolumeUndo>([this](Ctx& c, const ServerVolumeUndoRequest& r) { return OpServerVolumeUndo(c, r); });
+            table.template Handle<Op::ServerNpcBehaviorSet>([this](Ctx& c, const ServerNpcBehaviorSetRequest& r) { return OpServerNpcBehaviorSet(c, r); });
+            table.template Handle<Op::ServerNpcMoveTo>([this](Ctx& c, const ServerNpcMoveToRequest& r) { return OpServerNpcMoveTo(c, r); });
+            table.template Handle<Op::ServerNpcLookAt>([this](Ctx& c, const ServerNpcLookAtRequest& r) { return OpServerNpcLookAt(c, r); });
+            table.template Handle<Op::ServerTriggerSet>([this](Ctx& c, const ServerTriggerSetRequest& r) { return OpServerTriggerSet(c, r); });
+            table.template Handle<Op::ServerTriggerRemove>([this](Ctx& c, const ServerTriggerRemoveRequest& r) { return OpServerTriggerRemove(c, r); });
+            table.template Handle<Op::ServerCooldownSet>([this](Ctx& c, const ServerCooldownSetRequest& r) { return OpServerCooldownSet(c, r); });
+            table.template Handle<Op::ServerCooldownGet>([this](Ctx& c, const ServerCooldownGetRequest& r) { return OpServerCooldownGet(c, r); });
+            table.template Handle<Op::ServerStatusTextSet>([this](Ctx& c, const ServerStatusTextSetRequest& r) { return OpServerStatusTextSet(c, r); });
         }
     };
 }

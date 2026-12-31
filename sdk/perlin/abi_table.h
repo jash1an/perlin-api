@@ -1,7 +1,7 @@
 #ifndef PERLIN_ABI_TABLE_H
 #define PERLIN_ABI_TABLE_H
 
-#define PERLIN_ABI_VERSION 28
+#define PERLIN_ABI_VERSION 29
 
 #define PERLIN_ABI_OPS(X) \
     X(Log, 0x0001, LogRequest, Nothing, None, Both) \
@@ -700,7 +700,27 @@
     X(ChunkRebuild, 0x9D02, ChunkRebuildRequest, Nothing, Control, Client) \
     X(ActorRatesSet, 0x9D03, ActorRatesSetRequest, Nothing, None, Client) \
     X(ActorWorkGet, 0x9D04, Nothing, ActorWork, None, Client) \
-    X(MemoryTrim, 0x9D05, MemoryTrimRequest, Nothing, Control, Client)
+    X(MemoryTrim, 0x9D05, MemoryTrimRequest, Nothing, Control, Client) \
+    X(ActorSpringSet, 0x9E00, ActorSpringSetRequest, Nothing, Control, Client) \
+    X(ActorSpringRemove, 0x9E01, ActorSpringRemoveRequest, Nothing, Control, Client) \
+    X(ActorSpringClear, 0x9E02, ActorSpringClearRequest, Nothing, Control, Client) \
+    X(ServerNpcBehaviorSet, 0x9E03, ServerNpcBehaviorSetRequest, Nothing, World, Server) \
+    X(ServerNpcMoveTo, 0x9E04, ServerNpcMoveToRequest, ServerNpcMoveToResponse, World, Server) \
+    X(ServerNpcLookAt, 0x9E05, ServerNpcLookAtRequest, Nothing, World, Server) \
+    X(ServerTriggerSet, 0x9E06, ServerTriggerSetRequest, Nothing, World, Server) \
+    X(ServerTriggerRemove, 0x9E07, ServerTriggerRemoveRequest, Nothing, World, Server) \
+    X(GpuTargetCreate, 0x9E08, GpuTargetCreateRequest, GpuTargetCreateResponse, Gpu, Client) \
+    X(GpuTargetDestroy, 0x9E09, GpuTargetDestroyRequest, Nothing, Gpu, Client) \
+    X(GpuTargetCapture, 0x9E0A, GpuTargetCaptureRequest, GpuTargetCaptureResponse, Gpu, Client) \
+    X(ClientHologramSet, 0x9E0B, ClientHologramSetRequest, Nothing, Control, Client) \
+    X(ClientHologramRemove, 0x9E0C, ClientHologramRemoveRequest, Nothing, Control, Client) \
+    X(ClientHologramClear, 0x9E0D, Nothing, Nothing, Control, Client) \
+    X(ClientBeamSet, 0x9E0E, ClientBeamSetRequest, Nothing, Gpu, Client) \
+    X(ClientBeamRemove, 0x9E0F, ClientBeamRemoveRequest, Nothing, Gpu, Client) \
+    X(ClientBeamClear, 0x9E10, Nothing, Nothing, Gpu, Client) \
+    X(ServerCooldownSet, 0x9E11, ServerCooldownSetRequest, Nothing, Players, Server) \
+    X(ServerCooldownGet, 0x9E12, ServerCooldownGetRequest, ServerCooldownGetResponse, Players, Server) \
+    X(ServerStatusTextSet, 0x9E13, ServerStatusTextSetRequest, Nothing, Players, Server)
 
 #define PERLIN_ABI_EVENTS(X) \
     X(Load, 1, EventNothing, Both, Internal) \
@@ -810,6 +830,8 @@
     X(MediaChanged, 105, MediaState, Client, Method) \
     X(BeforeHandTick, 110, EventTick, Client, Method) \
     X(AfterHandTick, 111, EventTick, Client, Method) \
+    X(TriggerVolumeChanged, 112, EventTriggerVolume, Server, Method) \
+    X(CooldownExpired, 113, EventCooldownExpired, Server, Method) \
     X(AsyncTask, 116, AsyncWork, Client, Method) \
     X(ItemUse, 117, EventItemUse, Server, Method) \
     X(ContentActors, 118, EventContentActors, Server, Method) \

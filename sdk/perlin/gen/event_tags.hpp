@@ -108,6 +108,8 @@ namespace perlin::event {
     using MediaChanged = EventTag<abi::Event::MediaChanged>;
     using BeforeHandTick = EventTag<abi::Event::BeforeHandTick>;
     using AfterHandTick = EventTag<abi::Event::AfterHandTick>;
+    using TriggerVolumeChanged = EventTag<abi::Event::TriggerVolumeChanged>;
+    using CooldownExpired = EventTag<abi::Event::CooldownExpired>;
     using AsyncTask = EventTag<abi::Event::AsyncTask>;
     using ItemUse = EventTag<abi::Event::ItemUse>;
     using ContentActors = EventTag<abi::Event::ContentActors>;

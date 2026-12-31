@@ -9,9 +9,9 @@
 #include "perlin/meta.hpp"
 
 namespace perlin::abi {
-    inline constexpr uint32_t kSchemaVersion = 28;
+    inline constexpr uint32_t kSchemaVersion = 29;
     inline constexpr uint32_t kApiVersion = 1;
-    inline constexpr uint32_t kApiRevision = 28;
+    inline constexpr uint32_t kApiRevision = 29;
     inline constexpr uint32_t kApiOldestRevision = 1;
     inline constexpr int32_t kNeedMoreBase = 16;
     inline constexpr uint32_t kEventCancel = 1;
@@ -7731,6 +7731,197 @@ namespace perlin::abi {
 
     struct MemoryTrimRequest {
         bool chunkCaches{};
+    };
+
+    struct SpringAttachment {
+        uint64_t id{};
+        uint64_t actor{};
+        std::string bone;
+        std::string meshId;
+        float stiffness{};
+        float damping{};
+        float gravityScale{};
+        float maxAngleDeg{};
+        float offsetX{};
+        float offsetY{};
+        float offsetZ{};
+    };
+
+    struct NpcBehavior {
+        uint64_t entity{};
+        float moveSpeed{};
+        float followRadius{};
+        float attackRadius{};
+        uint64_t targetEntity{};
+        float wanderRadius{};
+        bool passive{};
+    };
+
+    struct TriggerVolume {
+        std::string id;
+        Dimension dimension{};
+        double x1{};
+        double y1{};
+        double z1{};
+        double x2{};
+        double y2{};
+        double z2{};
+        bool playersOnly{};
+        std::string tag;
+    };
+
+    struct EventTriggerVolume {
+        std::string id;
+        std::string tag;
+        uint64_t entity{};
+        bool entered{};
+        double x{};
+        double y{};
+        double z{};
+    };
+
+    struct OffscreenTarget {
+        std::string id;
+        uint32_t width{};
+        uint32_t height{};
+        uint32_t format{};
+        bool withDepth{};
+    };
+
+    struct WorldHologram {
+        std::string id;
+        std::string text;
+        double x{};
+        double y{};
+        double z{};
+        float scale{};
+        uint32_t color{};
+        uint32_t backgroundColor{};
+        bool billboard{};
+        bool shadow{};
+        float maxDistance{};
+    };
+
+    struct WorldBeam {
+        uint64_t id{};
+        double x1{};
+        double y1{};
+        double z1{};
+        double x2{};
+        double y2{};
+        double z2{};
+        float width{};
+        uint32_t color{};
+        float emissive{};
+        uint32_t segments{};
+        float sag{};
+        uint32_t lifetimeMs{};
+    };
+
+    struct EventCooldownExpired {
+        uint64_t player{};
+        std::string key;
+    };
+
+    struct ActorSpringSetRequest {
+        SpringAttachment spring;
+    };
+
+    struct ActorSpringRemoveRequest {
+        uint64_t id{};
+    };
+
+    struct ActorSpringClearRequest {
+        uint64_t actor{};
+    };
+
+    struct ServerNpcBehaviorSetRequest {
+        NpcBehavior behavior;
+    };
+
+    struct ServerNpcMoveToRequest {
+        uint64_t entity{};
+        double x{};
+        double y{};
+        double z{};
+        float speed{};
+    };
+
+    struct ServerNpcMoveToResponse {
+        bool accepted{};
+    };
+
+    struct ServerNpcLookAtRequest {
+        uint64_t entity{};
+        double x{};
+        double y{};
+        double z{};
+    };
+
+    struct ServerTriggerSetRequest {
+        TriggerVolume volume;
+    };
+
+    struct ServerTriggerRemoveRequest {
+        std::string id;
+    };
+
+    struct GpuTargetCreateRequest {
+        OffscreenTarget target;
+    };
+
+    struct GpuTargetCreateResponse {
+        uint64_t handle{};
+    };
+
+    struct GpuTargetDestroyRequest {
+        uint64_t handle{};
+    };
+
+    struct GpuTargetCaptureRequest {
+        uint64_t handle{};
+    };
+
+    struct GpuTargetCaptureResponse {
+        std::vector<uint8_t> pixels;
+    };
+
+    struct ClientHologramSetRequest {
+        WorldHologram hologram;
+    };
+
+    struct ClientHologramRemoveRequest {
+        std::string id;
+    };
+
+    struct ClientBeamSetRequest {
+        WorldBeam beam;
+    };
+
+    struct ClientBeamRemoveRequest {
+        uint64_t id{};
+    };
+
+    struct ServerCooldownSetRequest {
+        uint64_t player{};
+        std::string key;
+        uint32_t durationMs{};
+    };
+
+    struct ServerCooldownGetRequest {
+        uint64_t player{};
+        std::string key;
+    };
+
+    struct ServerCooldownGetResponse {
+        uint32_t remainingMs{};
+    };
+
+    struct ServerStatusTextSetRequest {
+        uint64_t player{};
+        std::string slot;
+        std::string text;
+        uint32_t durationMs{};
     };
 
     struct TimerSpec {

@@ -600,6 +600,18 @@ namespace perlin::abi::host {
         virtual Result<void> OpActorRatesSet(Ctx&, const ActorRatesSetRequest&) { return std::unexpected(Status::Unavailable); }
         virtual Result<ActorWork> OpActorWorkGet(Ctx&) { return std::unexpected(Status::Unavailable); }
         virtual Result<void> OpMemoryTrim(Ctx&, const MemoryTrimRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorSpringSet(Ctx&, const ActorSpringSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorSpringRemove(Ctx&, const ActorSpringRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpActorSpringClear(Ctx&, const ActorSpringClearRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GpuTargetCreateResponse> OpGpuTargetCreate(Ctx&, const GpuTargetCreateRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpGpuTargetDestroy(Ctx&, const GpuTargetDestroyRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<GpuTargetCaptureResponse> OpGpuTargetCapture(Ctx&, const GpuTargetCaptureRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientHologramSet(Ctx&, const ClientHologramSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientHologramRemove(Ctx&, const ClientHologramRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientHologramClear(Ctx&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientBeamSet(Ctx&, const ClientBeamSetRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientBeamRemove(Ctx&, const ClientBeamRemoveRequest&) { return std::unexpected(Status::Unavailable); }
+        virtual Result<void> OpClientBeamClear(Ctx&) { return std::unexpected(Status::Unavailable); }
 
         void Bind(OpTable<Ctx>& table) {
             table.template Handle<Op::Log>([this](Ctx& c, const LogRequest& r) { return OpLog(c, r); });
@@ -1196,6 +1208,18 @@ namespace perlin::abi::host {
             table.template Handle<Op::ActorRatesSet>([this](Ctx& c, const ActorRatesSetRequest& r) { return OpActorRatesSet(c, r); });
             table.template Handle<Op::ActorWorkGet>([this](Ctx& c) { return OpActorWorkGet(c); });
             table.template Handle<Op::MemoryTrim>([this](Ctx& c, const MemoryTrimRequest& r) { return OpMemoryTrim(c, r); });
+            table.template Handle<Op::ActorSpringSet>([this](Ctx& c, const ActorSpringSetRequest& r) { return OpActorSpringSet(c, r); });
+            table.template Handle<Op::ActorSpringRemove>([this](Ctx& c, const ActorSpringRemoveRequest& r) { return OpActorSpringRemove(c, r); });
+            table.template Handle<Op::ActorSpringClear>([this](Ctx& c, const ActorSpringClearRequest& r) { return OpActorSpringClear(c, r); });
+            table.template Handle<Op::GpuTargetCreate>([this](Ctx& c, const GpuTargetCreateRequest& r) { return OpGpuTargetCreate(c, r); });
+            table.template Handle<Op::GpuTargetDestroy>([this](Ctx& c, const GpuTargetDestroyRequest& r) { return OpGpuTargetDestroy(c, r); });
+            table.template Handle<Op::GpuTargetCapture>([this](Ctx& c, const GpuTargetCaptureRequest& r) { return OpGpuTargetCapture(c, r); });
+            table.template Handle<Op::ClientHologramSet>([this](Ctx& c, const ClientHologramSetRequest& r) { return OpClientHologramSet(c, r); });
+            table.template Handle<Op::ClientHologramRemove>([this](Ctx& c, const ClientHologramRemoveRequest& r) { return OpClientHologramRemove(c, r); });
+            table.template Handle<Op::ClientHologramClear>([this](Ctx& c) { return OpClientHologramClear(c); });
+            table.template Handle<Op::ClientBeamSet>([this](Ctx& c, const ClientBeamSetRequest& r) { return OpClientBeamSet(c, r); });
+            table.template Handle<Op::ClientBeamRemove>([this](Ctx& c, const ClientBeamRemoveRequest& r) { return OpClientBeamRemove(c, r); });
+            table.template Handle<Op::ClientBeamClear>([this](Ctx& c) { return OpClientBeamClear(c); });
         }
     };
 }

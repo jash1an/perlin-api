@@ -1,0 +1,119 @@
+struct SpringAttachment @since(29) @doc("Secondary-motion spring attachment anchored to an actor bone") {
+    id: u64;
+    actor: u64;
+    bone: string;
+    meshId: string;
+    stiffness: f32;
+    damping: f32;
+    gravityScale: f32;
+    maxAngleDeg: f32;
+    offsetX: f32;
+    offsetY: f32;
+    offsetZ: f32;
+}
+
+struct NpcBehavior @since(29) @doc("High-level AI behavior parameters for a server NPC entity") {
+    entity: u64;
+    moveSpeed: f32;
+    followRadius: f32;
+    attackRadius: f32;
+    targetEntity: u64;
+    wanderRadius: f32;
+    passive: bool;
+}
+
+struct TriggerVolume @since(29) @doc("Server-side axis-aligned trigger volume for quests, portals, and zones") {
+    id: string;
+    dimension: Dimension;
+    x1: f64;
+    y1: f64;
+    z1: f64;
+    x2: f64;
+    y2: f64;
+    z2: f64;
+    playersOnly: bool;
+    tag: string;
+}
+
+struct EventTriggerVolume @since(29) @doc("Raised when an entity enters or exits a TriggerVolume") {
+    id: string;
+    tag: string;
+    entity: u64;
+    entered: bool;
+    x: f64;
+    y: f64;
+    z: f64;
+}
+
+struct OffscreenTarget @since(29) @doc("Offscreen GPU render target descriptor") {
+    id: string;
+    width: u32;
+    height: u32;
+    format: u32;
+    withDepth: bool;
+}
+
+struct WorldHologram @since(29) @doc("Floating world-space text hologram or billboard") {
+    id: string;
+    text: string;
+    x: f64;
+    y: f64;
+    z: f64;
+    scale: f32;
+    color: u32;
+    backgroundColor: u32;
+    billboard: bool;
+    shadow: bool;
+    maxDistance: f32;
+}
+
+struct WorldBeam @since(29) @doc("Procedural 3D beam, laser, or sagging rope ribbon between two world points") {
+    id: u64;
+    x1: f64;
+    y1: f64;
+    z1: f64;
+    x2: f64;
+    y2: f64;
+    z2: f64;
+    width: f32;
+    color: u32;
+    emissive: f32;
+    segments: u32;
+    sag: f32;
+    lifetimeMs: u32;
+}
+
+struct EventCooldownExpired @since(29) @doc("Raised when a server plugin cooldown finishes") {
+    player: u64;
+    key: string;
+}
+
+op ActorSpringSet = 0x9E00 @since(29) @hosts(client) @permission(Control) @category(actors) @doc("Create or update a secondary-motion spring attachment on an actor bone") (spring: SpringAttachment);
+op ActorSpringRemove = 0x9E01 @since(29) @hosts(client) @permission(Control) @category(actors) @doc("Remove a spring attachment by id") (id: u64);
+op ActorSpringClear = 0x9E02 @since(29) @hosts(client) @permission(Control) @category(actors) @doc("Clear all spring attachments on an actor") (actor: u64);
+
+op ServerNpcBehaviorSet = 0x9E03 @since(29) @hosts(server) @permission(World) @category(entity) @doc("Configure high-level AI behavior parameters on a server entity") (behavior: NpcBehavior);
+op ServerNpcMoveTo = 0x9E04 @since(29) @hosts(server) @permission(World) @category(entity) @doc("Pathfind a server NPC toward a target world position") (entity: u64, x: f64, y: f64, z: f64, speed: f32) -> (accepted: bool);
+op ServerNpcLookAt = 0x9E05 @since(29) @hosts(server) @permission(World) @category(entity) @doc("Rotate a server NPC to look at a world position") (entity: u64, x: f64, y: f64, z: f64);
+
+op ServerTriggerSet = 0x9E06 @since(29) @hosts(server) @permission(World) @category(world) @doc("Create or update a server-side trigger volume") (volume: TriggerVolume);
+op ServerTriggerRemove = 0x9E07 @since(29) @hosts(server) @permission(World) @category(world) @doc("Remove a trigger volume by id") (id: string);
+
+op GpuTargetCreate = 0x9E08 @since(29) @hosts(client) @permission(Gpu) @category(gpu) @doc("Create an offscreen GPU render target") (target: OffscreenTarget) -> (handle: u64);
+op GpuTargetDestroy = 0x9E09 @since(29) @hosts(client) @permission(Gpu) @category(gpu) @doc("Destroy an offscreen GPU render target") (handle: u64);
+op GpuTargetCapture = 0x9E0A @since(29) @hosts(client) @permission(Gpu) @category(gpu) @doc("Capture pixels from an offscreen GPU render target") (handle: u64) -> (pixels: bytes);
+
+op ClientHologramSet = 0x9E0B @since(29) @hosts(client) @permission(Control) @category(render) @doc("Create or update a floating world-space hologram") (hologram: WorldHologram);
+op ClientHologramRemove = 0x9E0C @since(29) @hosts(client) @permission(Control) @category(render) @doc("Remove a world-space hologram by id") (id: string);
+op ClientHologramClear = 0x9E0D @since(29) @hosts(client) @permission(Control) @category(render) @doc("Clear all plugin-owned world-space holograms");
+
+op ClientBeamSet = 0x9E0E @since(29) @hosts(client) @permission(Gpu) @category(render) @doc("Create or update a procedural 3D beam or sagging rope ribbon") (beam: WorldBeam);
+op ClientBeamRemove = 0x9E0F @since(29) @hosts(client) @permission(Gpu) @category(render) @doc("Remove a 3D beam by id") (id: u64);
+op ClientBeamClear = 0x9E10 @since(29) @hosts(client) @permission(Gpu) @category(render) @doc("Clear all plugin-owned 3D beams");
+
+op ServerCooldownSet = 0x9E11 @since(29) @hosts(server) @permission(Players) @category(players) @doc("Set a named per-player cooldown timer") (player: u64, key: string, durationMs: u32);
+op ServerCooldownGet = 0x9E12 @since(29) @hosts(server) @permission(Players) @category(players) @doc("Query remaining milliseconds on a named per-player cooldown") (player: u64, key: string) -> (remainingMs: u32);
+op ServerStatusTextSet = 0x9E13 @since(29) @hosts(server) @permission(Players) @category(players) @doc("Display a named status text slot for a player") (player: u64, slot: string, text: string, durationMs: u32);
+
+event TriggerVolumeChanged = 112 @since(29) @hosts(server) @category(world) EventTriggerVolume;
+event CooldownExpired = 113 @since(29) @hosts(server) @category(players) EventCooldownExpired;
